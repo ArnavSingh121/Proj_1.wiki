@@ -6,7 +6,7 @@ The main goal with this project is to develop a robust software component enabli
 One of the key concepts our group studied in order to properly create the program was SLAM (Simultaneous Localization And Mapping). With SLAM, the robot's objective is to map an undiscovered environment and be able to position itself based on the map that was instantaneously built with the information gained via sensors. For this project, our sensors include a camera to survey the environment.
 
 ## Table of Contents
-* [Dev Setup]()
+* [Dev Setup](https://github.com/ArnavSingh121/Proj_1/wiki/Dev-Setup)
 * [??](docs/api.md)
 * [??](CONTRIBUTING.md)
 * [??](https://example.com)
