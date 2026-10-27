@@ -1,20 +1,19 @@
-**Below is a diagram depicting the current schema of our project:**
-
- QGroundControl <--MAVLink (UDP)--> PX4 SITL <--MAVLink (UDP)--> MAVROS <--> ROS 2
-  (ground station)                  (flight software)             (ROS 2 <-> PX4 commands)
-                                         |
-                                         | motor commands / sensor readings
-                                         v
-                                  Gazebo Harmonic  (world + drone + camera/IMU/lidar)
-                                         |
-                                         | ros_gz_bridge  (sim/bridge.sh)
-                                         v
-                              ROS 2 input topics  /uav/*
-                                         |
-                                         v
-                RTAB-Map: rgbd_odometry (pose)  ->  rtabmap (map)   (sim/rtabmap.launch.py)
-                                         |
-                                         v
+**Below is a diagram depicting the current schema of our project:**  
+QGroundControl <--MAVLink (UDP)--> PX4 SITL <--MAVLink (UDP)--> MAVROS <--> ROS 2  
+(ground station)                  (flight software)             (ROS 2 <-> PX4 commands)  
+                                         |  
+                                         | motor commands / sensor readings   
+                                         v  
+                                  Gazebo Harmonic  (world + drone + camera/IMU/lidar)  
+                                         |  
+                                         | ros_gz_bridge  (sim/bridge.sh)  
+                                         v  
+                              ROS 2 input topics  /uav/*  
+                                         |  
+                                         v  
+                RTAB-Map: rgbd_odometry (pose)  ->  rtabmap (map)   (sim/rtabmap.launch.py)  
+                                         |  
+                                         v  
                       ROS 2 output topics  /rtabmap/*   -> rtabmap_viz window (live view)
 
 
