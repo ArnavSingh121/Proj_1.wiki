@@ -1,20 +1,6 @@
 **Below is a diagram depicting the current schema of our project:**  
-QGroundControl <--MAVLink (UDP)--> PX4 SITL <--MAVLink (UDP)--> MAVROS <--> ROS 2  
-(ground station)                  (flight software)             (ROS 2 <-> PX4 commands)  
-                                         |  
-                                         | motor commands / sensor readings   
-                                         v  
-                                  Gazebo Harmonic  (world + drone + camera/IMU/lidar)  
-                                         |  
-                                         | ros_gz_bridge  (sim/bridge.sh)  
-                                         v  
-                              ROS 2 input topics  /uav/*  
-                                         |  
-                                         v  
-                RTAB-Map: rgbd_odometry (pose)  ->  rtabmap (map)   (sim/rtabmap.launch.py)  
-                                         |  
-                                         v  
-                      ROS 2 output topics  /rtabmap/*   -> rtabmap_viz window (live view)
+<img width="1017" height="341" alt="image" src="https://github.com/user-attachments/assets/cd645d41-8dbe-4fb6-a134-788618955803" />
+
 
 
 
