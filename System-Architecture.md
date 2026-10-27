@@ -18,7 +18,7 @@
                       ROS 2 output topics  /rtabmap/*   -> rtabmap_viz window (live view)
 
 
-
+/
 **How this matches the components in the Agile overview:**
   Sensor Input            = Gazebo sensors + bridge + /uav/* topics            
   Sensor Preprocessing    = check and clean sensor data                        
