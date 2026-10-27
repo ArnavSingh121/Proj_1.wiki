@@ -19,7 +19,7 @@
 
 
 
-**How this matches the components in the Agile overview:**/
+**How this matches the components in the Agile overview:**
   Sensor Input            = Gazebo sensors + bridge + /uav/* topics            
   Sensor Preprocessing    = check and clean sensor data                        
   SLAM Backend            = RTAB-Map visual odometry + mapping                 
@@ -28,16 +28,16 @@
 
 
 
-**INPUT topics (from sim/bridge.sh; also in the README):**/
-  /uav/rgb/image           sensor_msgs/Image        color image, 640x480/
-  /uav/rgb/camera_info     sensor_msgs/CameraInfo   color intrinsics/
-  /uav/depth/image         sensor_msgs/Image        depth image, 640x480, meters (32-bit float)/
-  /uav/depth/camera_info   sensor_msgs/CameraInfo   depth intrinsics (fx = fy = 432.5, cx 320, cy 240)/
-  /uav/points              sensor_msgs/PointCloud2  3D points from the depth camera/
-  /uav/imu                 sensor_msgs/Imu          IMU/
-  /uav/odom                nav_msgs/Odometry        GROUND TRUTH pose. For measuring accuracy only;/
-                                                    the SLAM does NOT use it./
-  /clock                   rosgraph_msgs/Clock      simulation time/
+**INPUT topics (from sim/bridge.sh; also in the README):**  
+/uav/rgb/image           sensor_msgs/Image        color image, 640x480  
+/uav/rgb/camera_info     sensor_msgs/CameraInfo   color intrinsics  
+/uav/depth/image         sensor_msgs/Image        depth image, 640x480, meters (32-bit float)  
+/uav/depth/camera_info   sensor_msgs/CameraInfo   depth intrinsics (fx = fy = 432.5, cx 320, cy 240)  
+/uav/points              sensor_msgs/PointCloud2  3D points from the depth camera  
+/uav/imu                 sensor_msgs/Imu          IMU
+/uav/odom                nav_msgs/Odometry        GROUND TRUTH pose. For measuring accuracy only;
+                                                    the SLAM does NOT use it.
+/clock                   rosgraph_msgs/Clock      simulation time
 
 **OUTPUT topics (from RTAB-Map; checked on the running system 10/20):**
   /rtabmap/odom              nav_msgs/Odometry      estimated pose from visual odometry
