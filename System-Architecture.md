@@ -19,12 +19,12 @@
 
 
 
-**How this matches the components in the Agile overview:**
-  Sensor Input            = Gazebo sensors + bridge + /uav/* topics            
-  Sensor Preprocessing    = check and clean sensor data                        
-  SLAM Backend            = RTAB-Map visual odometry + mapping                 
-  Map Management          = RTAB-Map database ~/.ros/rtabmap.db               
-  Output & Visualization  = /rtabmap/* topics + rtabmap_viz
+**How this matches the components in the Agile overview:**  
+Sensor Input            = Gazebo sensors + bridge + /uav/* topics  
+Sensor Preprocessing    = check and clean sensor data                          
+SLAM Backend            = RTAB-Map visual odometry + mapping                   
+Map Management          = RTAB-Map database ~/.ros/rtabmap.db                 
+Output & Visualization  = /rtabmap/* topics + rtabmap_viz
 
 
 
@@ -39,14 +39,14 @@
                                                     the SLAM does NOT use it.
 /clock                   rosgraph_msgs/Clock      simulation time
 
-**OUTPUT topics (from RTAB-Map; checked on the running system 10/20):**
-  /rtabmap/odom              nav_msgs/Odometry      estimated pose from visual odometry
-  /rtabmap/localization_pose geometry_msgs/PoseWithCovarianceStamped  pose in the map
-  /rtabmap/mapPath           nav_msgs/Path          trajectory flown
-  /rtabmap/map               nav_msgs/OccupancyGrid 2D occupancy map, 5 cm cells
-  /rtabmap/cloud_map         sensor_msgs/PointCloud2 3D point-cloud map
-  /rtabmap/octomap_full      octomap_msgs/Octomap   3D occupancy (OctoMap)
-  /rtabmap/mapData, /rtabmap/info   rtabmap_msgs   RTAB-Map internals (graph, statistics)
+**OUTPUT topics (from RTAB-Map; checked on the running system 10/20):**  
+/rtabmap/odom              nav_msgs/Odometry      estimated pose from visual odometry  
+/rtabmap/localization_pose geometry_msgs/PoseWithCovarianceStamped  pose in the map  
+/rtabmap/mapPath           nav_msgs/Path          trajectory flown  
+/rtabmap/map               nav_msgs/OccupancyGrid 2D occupancy map, 5 cm cells  
+/rtabmap/cloud_map         sensor_msgs/PointCloud2 3D point-cloud map  
+/rtabmap/octomap_full      octomap_msgs/Octomap   3D occupancy (OctoMap)  
+/rtabmap/mapData, /rtabmap/info   rtabmap_msgs   RTAB-Map internals (graph, statistics)
 
 
 **Coordinate frames (TF):** 
