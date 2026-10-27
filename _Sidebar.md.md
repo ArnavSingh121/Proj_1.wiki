@@ -6,5 +6,6 @@
 - [[Sensor Input]](https://github.com/ArnavSingh121/Proj_1/wiki/Sensor-Input)
 - [[Sensor Preprocessing]](https://github.com/ArnavSingh121/Proj_1/wiki/Sensor-Preprocessing)
 - [[SLAM Backend]](https://github.com/ArnavSingh121/Proj_1/wiki/SLAM-Backend)
+- [[System Architecture]](https://github.com/ArnavSingh121/Proj_1/wiki/System-Architecture)
 - [[Map Management]](https://github.com/ArnavSingh121/Proj_1/wiki/Map-Management)
 - [[Output and Visualization]](https://github.com/ArnavSingh121/Proj_1/wiki/Output-and-Visulization)
