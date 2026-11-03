@@ -15,6 +15,7 @@ Known Issues (Shortened to K for brevity):
 
 
 **K3:**  
+
     The Makefile downloaded the "latest" QGroundControl, which does not start on Ubuntu 22.04
     (error: GLIBC_2.38 not found). FIXED in 0.3: pinned to v5.0.8. Still open: `make check`
     reports QGroundControl "ok" whenever the file exists, even if it can't run.
