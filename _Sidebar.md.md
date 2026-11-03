@@ -3,7 +3,7 @@
 - [[Dev Setup]](https://github.com/ArnavSingh121/Proj_1/wiki/Dev-Setup)
 
 ### Core Documentation
--[[Design Decisions]](https://github.com/ArnavSingh121/Proj_1/wiki/Design-Decisions)
+- [[Design Decisions]](https://github.com/ArnavSingh121/Proj_1/wiki/Design-Decisions)
 - [[Sensor Input]](https://github.com/ArnavSingh121/Proj_1/wiki/Sensor-Input)
 - [[Sensor Preprocessing]](https://github.com/ArnavSingh121/Proj_1/wiki/Sensor-Preprocessing)
 - [[SLAM Backend]](https://github.com/ArnavSingh121/Proj_1/wiki/SLAM-Backend)
