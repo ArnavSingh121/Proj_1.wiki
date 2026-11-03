@@ -1,14 +1,24 @@
-**Decision 1: ** Gazebo Harmonic + the ros-humble-ros-gzharmonic bridge, NOT the default ros-humble-ros-gz-bridge.
-      Why: the default one is built for Gazebo Fortress; topics appear but no data flows.
-      Source: README, PR #15.
-**Decision 2:**  PX4 pinned to commit 2c47a16 (v1.18.0-beta1-603), the version the team validated.
-    Source: Makefile (PX4_REF). See known issue K1.
-**Decision 3:**  Custom drone model with an OdometryPublisher plugin.
+**Decision 1:** Gazebo Harmonic + the ros-humble-ros-gzharmonic bridge, NOT the default ros-humble-ros-gz-bridge.  
+
+      Why: the default one is built for Gazebo Fortress; topics appear but no data flows.  
+
+      Source: README, PR #15.  
+
+**Decision 2:**  PX4 pinned to commit 2c47a16 (v1.18.0-beta1-603), the version the team validated.  
+
+    Source: Makefile (PX4_REF). See known issue K1.  
+
+**Decision 3:**  Custom drone model with an OdometryPublisher plugin.  
+
       Why: stock PX4 has no odometry publisher on this drone, so /uav/odom was empty. Its output is
-      ground truth, kept for evaluating accuracy (issue #11), not as a SLAM input. Source: PR #15, README.
-D4  All sensor topics renamed to /uav/* by the bridge. Source: sim/bridge.sh, PR #15.
-    (The reason isn't written down anywhere; ask William.)
-D5  SLAM = RTAB-Map in RGB-D mode (one color + depth camera), with its own visual odometry.
+      ground truth, kept for evaluating accuracy (issue #11), not as a SLAM input.  
+ Source: PR #15, README.  
+
+**Decision 4:**  All sensor topics renamed to /uav/* by the bridge. Source: sim/bridge.sh, PR #15.
+    (The reason isn't written down anywhere; ask William.)  
+
+**Decision 5:**  SLAM = RTAB-Map in RGB-D mode (one color + depth camera), with its own visual odometry.  
+
     Reference project Arnav shared: https://github.com/monemati/RTABMap-ROS2-PX4 (same single
     RGB-D camera setup).
 D6  RGB camera field of view changed 1.204 -> 1.274 rad to match the depth camera (10/19).
