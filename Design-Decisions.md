@@ -12,7 +12,7 @@
 
       Why: stock PX4 has no odometry publisher on this drone, so /uav/odom was empty. Its output is
       ground truth, kept for evaluating accuracy (issue #11), not as a SLAM input.  
- Source: PR #15, README.  
+Source: PR #15, README.  
 
 **Decision 4:**  All sensor topics renamed to /uav/* by the bridge. Source: sim/bridge.sh, PR #15.
     (The reason isn't written down anywhere; ask William.)  
