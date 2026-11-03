@@ -31,7 +31,8 @@ Source: sim/models/OakD-Lite/model.sdf.
 **Decision 7:**  Test world. The scripts expect the professor-supplied "default_warehouse" world (warehouse with
     people and barrels, Scrum #2). It is NOT in the repo; teammates installed it by hand. Stand-in
     for now: the warehouse world from Arnav's reference repo (no license, so local use only; it
-    needed PX4's compass plugin added). The WORLD= option picks the world.
+    needed PX4's compass plugin added). The WORLD= option picks the world.  
+
 **Decision 8:**  QGroundControl 5.0.8 instead of "latest".  
 
     Why: the latest build needs Ubuntu 24.04; we standardize on 22.04 (the course handout warns
