@@ -22,11 +22,12 @@ Source: PR #15, README.
   
     Reference project Arnav shared: https://github.com/monemati/RTABMap-ROS2-PX4 (same single
     RGB-D camera setup).
+
 **Decision 6:**  RGB camera field of view changed 1.204 -> 1.274 rad to match the depth camera (10/19).  
 
     Why: RTAB-Map's RGB-D mode needs color and depth pixels to line up; before, the color camera
     was narrower (fx 465.7 vs 432.5) and the map would be distorted. 
-Source: sim/models/OakD-Lite/model.sdf.  
+Source: sim/models/OakD-Lite/model.sdf. ''' 
 
 **Decision 7:**  Test world. The scripts expect the professor-supplied "default_warehouse" world (warehouse with
     people and barrels, Scrum #2). It is NOT in the repo; teammates installed it by hand. Stand-in
