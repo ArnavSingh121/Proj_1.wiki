@@ -1,7 +1,7 @@
 ### Getting Started
 - [[Overview]](https://github.com/ArnavSingh121/Proj_1/wiki/Overview)
 - [[Dev Setup]](https://github.com/ArnavSingh121/Proj_1/wiki/Dev-Setup)
-
+- [[Troubleshooting]](https://github.com/ArnavSingh121/Proj_1/wiki/Troubleshooting)
 ### Core Documentation
 - [[Design Decisions]](https://github.com/ArnavSingh121/Proj_1/wiki/Design-Decisions)
 - [[Sensor Input]](https://github.com/ArnavSingh121/Proj_1/wiki/Sensor-Input)
