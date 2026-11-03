@@ -2,7 +2,8 @@ Below are common errors our team encountered while implementing our project and 
 
 Known Issues (Shortened to K for brevity):
 
-**K1:**     (Paul's review, Scrum #3) The Makefile pins PX4 only for a fresh clone. An existing
+**K1:**
+    (Paul's review, Scrum #3) The Makefile pins PX4 only for a fresh clone. An existing
     ~/PX4-Autopilot is left on whatever version it is on, so team members can end up on different
     PX4 versions.
 K2  (Paul's review) The README has repeated text and an install command that doesn't match what
