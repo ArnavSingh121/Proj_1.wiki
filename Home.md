@@ -10,6 +10,7 @@ Below you will find table of contents for our wiki, we hope our project will be 
 
 ### Core Documentation
 - [[Design Decisions]](https://github.com/ArnavSingh121/Proj_1/wiki/Design-Decisions)
+- [[Glossary]](https://github.com/ArnavSingh121/Proj_1/wiki/Glossary)
 - [[Sensor Input]](https://github.com/ArnavSingh121/Proj_1/wiki/Sensor-Input)
 - [[Sensor Preprocessing]](https://github.com/ArnavSingh121/Proj_1/wiki/Sensor-Preprocessing)
 - [[SLAM Backend]](https://github.com/ArnavSingh121/Proj_1/wiki/SLAM-Backend)
