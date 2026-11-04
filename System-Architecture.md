@@ -3,6 +3,8 @@
 
 
 ## Correlation between Agile Overview and Components:
+|Topic | Components |
+|------|------------|
 |Sensor Input|Gazebo sensors, bridge, /uav/topics|
 Sensor Input            = Gazebo sensors + bridge + /uav/* topics  
 Sensor Preprocessing    = check and clean sensor data                          
