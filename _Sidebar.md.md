@@ -5,7 +5,6 @@
 ### Core Documentation
 - [[Design Decisions]](https://github.com/ArnavSingh121/Proj_1/wiki/Design-Decisions)
 - [[Glossary]](https://github.com/ArnavSingh121/Proj_1/wiki/Glossary)
-- [[Installation & Running]](https://github.com/ArnavSingh121/Proj_1/wiki/Installation-and-Running)
 - [[Sensor Input]](https://github.com/ArnavSingh121/Proj_1/wiki/Sensor-Input)
 - [[Sensor Preprocessing]](https://github.com/ArnavSingh121/Proj_1/wiki/Sensor-Preprocessing)
 - [[SLAM Backend]](https://github.com/ArnavSingh121/Proj_1/wiki/SLAM-Backend)
