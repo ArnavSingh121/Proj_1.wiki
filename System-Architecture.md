@@ -1,10 +1,9 @@
-**Below is a diagram depicting the current schema of our project:**  
+## Diagram of Current Schema for Project:  
 <img width="1017" height="341" alt="image" src="https://github.com/user-attachments/assets/cd645d41-8dbe-4fb6-a134-788618955803" />
 
 
-
-
-**How this matches the components in the Agile overview:**  
+## Correlation between Agile Overview and Components:
+|----|----|----|
 Sensor Input            = Gazebo sensors + bridge + /uav/* topics  
 Sensor Preprocessing    = check and clean sensor data                          
 SLAM Backend            = RTAB-Map visual odometry + mapping                   
