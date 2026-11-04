@@ -1,7 +1,11 @@
+**Coordinate frames (TF):** map -> odom -> base_link -> camera_optical_frame  
+
 **Gazebo:** Gazebo represents a simulated world that tracks gravity, wind, weight, and ground
 variables that help create the environment  
 
-**Loop Closure:**  
+*Lidar:** Shoots laser beams and measures how long they take to bounce back, which gives very accurate distances.
+
+**Loop Closure:**  The drone recognizes a place it has seen before ("I've been here!") and corrects the drift across the whole map. It's like walking around the block with your eyes closed, then opening them at your front door and fixing your mental map.
 
 **MAVROS:** provides an interface between ROS and systems that communicate using
 MAVLink.  
@@ -9,10 +13,14 @@ MAVLink.
 **MAVLink:** A language that links the drone to the ground control (our pc). It is a simple protocol
 designed to work on an existing wireless connection.  
 
-**OctoMap:**  A 3D map made of cubes (voxels); compact and knows free, occupied, and unknown space 
+**OctoMap:**  A 3D map made of cubes (voxels); compact and knows free, occupied, and unknown space  
+ 
+**Odometry:** The motion estimate itself, from the IMU or flight controller (PX4 EKF2).  
 
 **PX4:** PX4 is an open-source flight-control platform used with multicopters, fixed-wing aircraft,
 VTOL aircraft, rovers, and other autonomous vehicles.  
+
+**RGB-D camera:** A normal color camera (RGB) plus a depth sensor (D), so every pixel has a distance. Example: Kinect.
 
 **SLAM:**  Simultaneous Localization and Mapping. It estimates the UAV's pose and builds a map of an unknown environment at the same time.
 
