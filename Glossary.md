@@ -23,5 +23,5 @@ for the PX4 flight control software to run directly on our computer
 MAVLink protocol. It allows us to see the drone, its location buffers, the GPS, and it can plan
 missions.
 
-**Real-Time Appearance-Based Mapping (RTAB-Map):**  
+**Real-Time Appearance-Based Mapping (RTAB-Map):**  A RGB-D, Stereo and Lidar Graph-Based SLAM approach based on an incremental appearance-based loop closure detector. The loop closure detector uses a bag-of-words approach to determinate how likely a new image comes from a previous location or a new location. When a loop closure hypothesis is accepted, a new constraint is added to the map’s graph, then a graph optimizer minimizes the errors in the map.
 
