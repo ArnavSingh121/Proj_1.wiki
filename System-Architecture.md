@@ -3,7 +3,7 @@
 
 
 ## Correlation between Agile Overview and Components:
-|----|----|----|
+|Sensor Input|Gazebo sensors, bridge, /uav/topics|
 Sensor Input            = Gazebo sensors + bridge + /uav/* topics  
 Sensor Preprocessing    = check and clean sensor data                          
 SLAM Backend            = RTAB-Map visual odometry + mapping                   
