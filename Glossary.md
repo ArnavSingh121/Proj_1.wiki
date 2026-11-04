@@ -9,7 +9,7 @@ MAVLink.
 **MAVLink:** A language that links the drone to the ground control (our pc). It is a simple protocol
 designed to work on an existing wireless connection.  
 
-**OctoMap:**  
+**OctoMap:**  A 3D map made of cubes (voxels); compact and knows free, occupied, and unknown space 
 
 **PX4:** PX4 is an open-source flight-control platform used with multicopters, fixed-wing aircraft,
 VTOL aircraft, rovers, and other autonomous vehicles.  
@@ -25,4 +25,3 @@ missions.
 
 **Real-Time Appearance-Based Mapping (RTAB-Map):**  
 
-**OctoMap: ** A 3D map made of cubes (voxels); compact and knows free, occupied, and unknown space
