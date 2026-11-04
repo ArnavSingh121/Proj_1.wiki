@@ -3,7 +3,7 @@
 **Gazebo:** Gazebo represents a simulated world that tracks gravity, wind, weight, and ground
 variables that help create the environment  
 
-*Lidar:** Shoots laser beams and measures how long they take to bounce back, which gives very accurate distances.
+**Lidar:** Shoots laser beams and measures how long they take to bounce back, which gives very accurate distances.
 
 **Loop Closure:**  The drone recognizes a place it has seen before ("I've been here!") and corrects the drift across the whole map. It's like walking around the block with your eyes closed, then opening them at your front door and fixing your mental map.
 
