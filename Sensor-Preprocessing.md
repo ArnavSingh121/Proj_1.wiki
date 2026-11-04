@@ -1,1 +1,1 @@
-Placeholder
+One of the precautionary measures we took when mapping out our environment was ensuring that the drone itself wasn't being included as parts of the environment. To account for this, the camera ignores anything closer than 0.3 meters away from the sensor.
