@@ -3,14 +3,13 @@
 
 
 ## Correlation between Agile Overview and Components:
-|Topic | Components |
+|Topic | Components / Purpose |
 |------|------------|
 |Sensor Input|Gazebo sensors, bridge, /uav/topics|
-Sensor Input            = Gazebo sensors + bridge + /uav/* topics  
-Sensor Preprocessing    = check and clean sensor data                          
-SLAM Backend            = RTAB-Map visual odometry + mapping                   
-Map Management          = RTAB-Map database ~/.ros/rtabmap.db                 
-Output & Visualization  = /rtabmap/* topics + rtabmap_viz
+|Sensor Preprocessing|check and clean sensor data|
+|SLAM Backend|RTAB-Map visual odometry, mapping|
+|Map Management|RTAB-Map database ~/.ros/rtabmap.db|
+|Output & Visualization| /rtabmap/* topics, rtabmap_viz|
 
 
 
