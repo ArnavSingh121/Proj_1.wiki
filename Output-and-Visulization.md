@@ -1,4 +1,5 @@
-# 1. Live over ROS 2, while the drone is flying
+# OUTPUT
+## 1. Live over ROS 2, while the drone is flying
 
 RTAB-Map publishes these topics:
 
@@ -11,7 +12,7 @@ RTAB-Map publishes these topics:
 
 To subscribe, other groups need to be on the same network with the same ROS_DOMAIN_ID. In the simulation they also need use_sim_time:=true.
 
-# 2. As files (tools/, added in PR #22)
+## 2. As files (tools/, added in PR #22)
 1. make save-map OUT=~/maps/warehouse waits up to 10 s for one /rtabmap/map message.
 2. It then writes warehouse.pgm and warehouse.yaml in the standard ROS map format.
 * PGM (an image): black (0) = occupied, white (254) = free, gray (205) = unknown. The top row of the image is the top edge of the map.
