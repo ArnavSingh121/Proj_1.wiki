@@ -38,11 +38,11 @@ It covers three setups that all feed the same RTAB-Map pipeline:
 
 ## 2. Functions
 
-Only the most important functions are listed. They are grouped by file: the real camera on a laptop (`zed_usb/zed_usb_publisher.py`), and the simulated-odometry checks (`sim/sensor_checks.py` and `sim/odom_relay.py`).
+The functions are grouped by file: the real camera on a laptop (`zed_usb/zed_usb_publisher.py`), and the simulated-odometry checks (`sim/sensor_checks.py` and `sim/odom_relay.py`).
 
 ### `find_zed(sys_root='/sys')` (`zed_usb_publisher.py`)
 
-**What it does:** Finds the ZED camera among the USB devices: which `/dev/videoN` file to read video from, and the camera's serial number (needed to download its calibration).
+**What it does:** Finds the ZED camera among the USB devices: which `/dev/videoN` file to read video from, and the camera's serial number.
 
 **Parameters:** `sys_root` (str, default `/sys`), where to look. Tests point this at a fake folder tree.
 
@@ -54,11 +54,11 @@ Only the most important functions are listed. They are grouped by file: the real
 
 **What it does:** Reads the camera's factory calibration file (downloaded once from Stereolabs by serial number) and turns it into the numbers OpenCV needs for stereo: each eye's camera matrix and distortion, plus the rotation and translation between the eyes.
 
-**Parameters:** `path` (str), calibration file; `res` (str), resolution section name (`'VGA'`, `'HD'`, `'FHD'`, `'2K'`); `w`, `h` (int), image size per eye (currently not used inside the function).
+**Parameters:** `path` (str), calibration file; `res` (str), resolution section name (`'VGA'`, `'HD'`, `'FHD'`, `'2K'`); `w`, `h` (int), image size per eye.
 
 **Returns:** `(Kl, Dl, Kr, Dr, R, T)`: left/right camera matrices, left/right distortion coefficients, rotation matrix, translation vector in **meters**.
 
-**Additional comments:** ZED 2/2i cameras use an 8-coefficient "rational" distortion model, older models use 5; both are handled. The file stores the baseline in millimeters, so it is converted to meters. A missing section raises `KeyError`, which the caller treats as a bad calibration file and retries.
+**Additional comments:** ZED 2/2i cameras use an 8-coefficient "rational" distortion model, older models use 5; both are handled. The file stores the baseline in millimeters, so it is converted to meters.
 
 ### `disparity_to_depth(disp, fx_baseline, min_depth, max_depth)` (`zed_usb_publisher.py`)
 
@@ -78,7 +78,7 @@ Only the most important functions are listed. They are grouped by file: the real
 
 **Returns:** `True` if a frame was published, `False` if the camera gave nothing usable.
 
-**Additional comments:** This is the "never crash" function (issue #12). A failed read triggers a reconnect (the camera often comes back under a different `/dev/video` number after a USB reset). A frame of the wrong size is skipped with a throttled warning. An OpenCV error while processing skips that frame. Nothing here raises because of the camera. Depth is computed with OpenCV's SGBM stereo matcher (about 60 ms per VGA frame on a CPU), so expect holes on plain walls and ceilings.
+**Additional comments:** This is the "never crash" function (issue #12). A failed read triggers a reconnect (the camera often comes back under a different `/dev/video` number after a USB reset).
 
 ### `odometry_problem(position, orientation, stamp, last=None, max_speed=20.0)` (`sensor_checks.py`)
 
@@ -88,7 +88,7 @@ Only the most important functions are listed. They are grouped by file: the real
 
 **Returns:** A text reason (string) if the sample must be dropped, or `None` if it's fine.
 
-**Additional comments:** Checks run in this order: (1) any NaN or infinite value; (2) quaternion length not within 0.01 of 1; (3) time going backwards; (4) position jump larger than `max_speed * dt + 0.05 m` (the 5 cm of slack covers samples sharing a timestamp). Because `last` only updates on *accepted* samples, the allowed jump grows during a long run of dropped samples. This is plain Python with no ROS, which is why it is easy to unit test.
+**Additional comments:** Checks run in this order: (1) any NaN or infinite value; (2) quaternion length not within 0.01 of 1; (3) time going backwards; (4) position jump larger than `max_speed * dt + 0.05 m`.
 
 ### `with_covariance(covariance, linear=1e-4, angular=1e-4)` (`sensor_checks.py`)
 
@@ -108,4 +108,4 @@ Only the most important functions are listed. They are grouped by file: the real
 
 **Returns:** Nothing. Publishes on `output`, and broadcasts the `odom -> base_link` transform when `publish_tf` is on.
 
-**Additional comments:** Called through `on_odom`, which catches any exception so a malformed message can never take the node down. Drop warnings are throttled to once per 2 s and include a running count. A separate 0.5 s timer logs "Odometry missing" when nothing arrives within `timeout`, and "Odometry resumed" is logged when it returns (tracked by the `Staleness` helper in `sensor_checks.py`). Note that the "data is arriving" clock updates *before* validation, so a stream of invalid samples does not trigger the "missing" warning. `sim/rtabmap.launch.py` starts this node with `publish_tf:=true` only when `odometry:=sim`, and restarts it if it exits.
+**Additional comments:** Called through `on_odom`, which catches any exception so a malformed message can never take the node down. Drop warnings are throttled to once per 2 s and include a running count. A separate 0.5 s timer logs "Odometry missing" when nothing arrives within `timeout`, and "Odometry resumed" is logged when it returns.
