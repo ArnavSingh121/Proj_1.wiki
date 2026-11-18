@@ -13,7 +13,7 @@
 
 With QGroundControl, a user interface can be used to monitor the drone and change necessary parameters. In order to connect to the flight software, it utilizes MAVLink. PX4 SITL (Software-In-The-Loop) is the autopilot simulation that runs on our computer. It simulates the drone's flight dynamics and communicates with the ground station and ROS 2 with MAVLink.
 
-##INPUT topics (from sim/bridge.sh; also in the README):  
+## INPUT topics (from sim/bridge.sh; also in the README):  
 /uav/rgb/image           sensor_msgs/Image        color image, 640x480  
 /uav/rgb/camera_info     sensor_msgs/CameraInfo   color intrinsics  
 /uav/depth/image         sensor_msgs/Image        depth image, 640x480, meters (32-bit float)  
@@ -24,7 +24,7 @@ With QGroundControl, a user interface can be used to monitor the drone and chang
                                                     the SLAM does NOT use it.
 /clock                   rosgraph_msgs/Clock      simulation time
 
-##OUTPUT topics (from RTAB-Map; checked on the running system 10/20): 
+## OUTPUT topics (from RTAB-Map; checked on the running system 10/20): 
 /rtabmap/odom              nav_msgs/Odometry      estimated pose from visual odometry  
 /rtabmap/localization_pose geometry_msgs/PoseWithCovarianceStamped  pose in the map  
 /rtabmap/mapPath           nav_msgs/Path          trajectory flown  
