@@ -284,3 +284,30 @@ Its header specifies **``ros-humble-ros-gzharmonic``** , or a compatible source-
 Our script converts message types and maps topic names. It does not implement checks for invalid sensor values, repair odometry covariance, reject motion discontinuities, or apply the **0.3 m** depth cutoff.
 
 Those responsibilities are documented separately in the odometry-validation and RTAB-Map configuration sections.
+
+# Simulation: Odometry Validation and Relay
+The simulation odometry pipeline uses two files:
+* [sim/odom_relay.py](https://github.com/ArnavSingh121/Proj_1/blob/main/sim/odom_relay.py) implements the ROS 2 node, including subscriptions, publication, logging, and optional transform broadcasting.
+* [sim/sensor_checks.py](https://github.com/ArnavSingh121/Proj_1/blob/main/sim/sensor_checks.py) implements validation, covariance repair, and stream-staleness tracking without depending on ROS.
+
+The default data flow is:
+<img width="473" height="682" alt="image" src="https://github.com/user-attachments/assets/9a25d23e-4c4f-4262-956a-5dfce00c8288" />
+
+
+
+### Input and output
+
+The relay subscribes to **``/uav/odom``** and publishes accepted samples as **``nav_msgs/msg/Odometry``** on **``/uav/odom_checked``**.
+
+For each accepted sample, it:
+
+1. Preserves the original message timestamp.
+2. Sets the parent frame to **``odom``** and the child frame to **``base_link``**.
+3. Copies the pose and twist values.
+4. Repairs the pose and twist covariance matrices.
+5. Publishes the resulting odometry message.
+6. Optionally broadcasts the corresponding odom → **``base_link``** transform.
+
+Changing the frame identifiers does not numerically transform the pose or twist. Our implementation assumes the incoming values are already appropriate for the configured output frames.
+
+### Sample validation
