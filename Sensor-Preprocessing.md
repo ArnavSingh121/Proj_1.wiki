@@ -16,7 +16,7 @@ The camera is configured to capture at **30 fps** and publish images at **15 fps
 Published images use a custom resolution with a downscale factor of **2.0**, reducing both image width and height by half relative to the selected capture resolution.  
 
 | **Parameter** | **Value** | **Purpose** |
-| --- | --- | --- |
+| --- | --- | 
 | **``general.grab_frame_rate``** | **``30``**| Sets the camera capture rate. |
 | **``general.pub_frame_rate``** | **``15.0``** | Sets the image publication rate. |
 | **``general.pub_resolution``** |**``'CUSTOM'``** | Enables custom publication scaling. |
@@ -77,7 +77,7 @@ This makes the ZED’s visual-inertial odometry available for the pipeline. Whet
 
 Raw IMU, magnetometer, barometer, and temperature outputs are disabled:
 | **Sensor output** | **Enabled** 
-| --- | --- | --- |
+| --- | --- 
 | **``IMU``** | **``Yes``**| 
 | **``RAW IMU``** | **``No``** | 
 | **``Magnetometer``** |**``No'``** | 
