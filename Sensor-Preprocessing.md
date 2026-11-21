@@ -197,6 +197,8 @@ The script bridges the following streams:
 | Ground-truth odometry | **``/ground_truth/odometry_with_covariance``** | **``/uav/odom``** |  **''nav_msgs/msg/Odometry''** |
 | IMU | **``${IMU}``** | **``/uav/imu``** |  **''sensor_msgs/msg/Imu''** |
 | Simulation clock | **``/world/${WORLD}/clock``** | **``/clock``** |  **''rosgraph_msgs/msg/Clock'** |
+
+
 '''
 CAM=/world/${WORLD}/model/x500_depth_0/link/camera_link/sensor/IMX214
 
