@@ -179,9 +179,9 @@ python
 The configuration assigns publication of the **``map → odom``** transform to RTAB-Map.
 
 # Simulation: Gazebo to ROS Sensor Bridge
-The script [sim/bridge.sh]( makes Gazebo sensor data available to the ROS 2 pipeline. It generates a bridge configuration file and starts ros_gz_bridge parameter_bridge using that configuration.
+The script [sim/bridge.sh](https://github.com/ArnavSingh121/Proj_1/blob/main/sim/bridge.sh) makes Gazebo sensor data available to the ROS 2 pipeline. It generates a bridge configuration file and starts **``ros_gz_bridge parameter_bridge``** using that configuration.
 
-All configured bridges run in the GZ_TO_ROS direction. Sensor topics are exposed under /uav/, while the simulation clock is exposed as /clock.
+All configured bridges run in the GZ_TO_ROS direction. Sensor topics are exposed under **``/uav/``**, while the simulation clock is exposed as **``/clock``**.
 
 ### Topic mapping
 
@@ -198,6 +198,7 @@ The script bridges the following streams:
 | IMU | **``${IMU}``** | **``/uav/imu``** |  **''sensor_msgs/msg/Imu''** |
 | Simulation clock | **``/world/${WORLD}/clock``** | **``/clock``** |  **''rosgraph_msgs/msg/Clock'** |
 
+The camera and IMU paths are constructed using the selected world and the fixed model name **x500_depth_0**:
 
 ```
 CAM=/world/${WORLD}/model/x500_depth_0/link/camera_link/sensor/IMX214
