@@ -17,10 +17,36 @@ Published images use a custom resolution with a downscale factor of **2.0**, red
 
 | **Parameter** | **Value** | **Purpose** |
 | --- | --- | --- |
-| **``general.grab_frame_rate``** | ``30``| Sets the camera capture rate. |
-| ``general.pub_frame_rate`` | ``15.0`` | Sets the image publication rate. |
-| ``general.pub_resolution`` |``'CUSTOM'`` | Enables custom publication scaling. |
-| ``general.pub_downscale_factor`` | ``2.0`` | Halves the published image width and height.|
+| **``general.grab_frame_rate``** | **``30``**| Sets the camera capture rate. |
+| **``general.pub_frame_rate``** | **``15.0``** | Sets the image publication rate. |
+| **``general.pub_resolution``** |**``'CUSTOM'``** | Enables custom publication scaling. |
+| **``general.pub_downscale_factor``** | **``2.0``** | Halves the published image width and height.|
 
 
 The resulting image dimensions therefore depend on the camera model and capture resolution; this file does not explicitly select a capture resolution.
+
+
+### Image outputs
+The configuration enables the rectified RGB image output and disables additional image variants that are not needed by the intended pipeline.
+
+
+| **Parameter** | **Value** 
+| --- | --- | --- |
+| **``video.publish_rgb``** | **``true``**| 
+| **``video.publish_left_right``** | **``false``** | 
+| **``video.publish_raw``** |**``'false'``** | 
+| **``video.publish_gray``** | **``false``** |
+| **``video.publish_stereo``** | **``false``** |
+
+This  keeps the image outputs focused on the RGB stream  used with depth data rather than publishing raw, grayscale, separate left/right, and setero image variants.
+ 
+### Depth processing
+Depth generation uses **``NEURAL_LIGHT``**. The driver is also configured with a minimum dept of 0.3m, excluding nearer depth measurements from the usuable depth output. This is to ensure that the drone itself wasn't being included as part of the environment.
+  
+depth:
+    depth_mode: 'NEURAL_LIGHT'
+    min_depth: 0.3
+    publish_depth_map: true
+    publish_point_cloud: false
+    publish_depth_confidence: false
+    publish_disparity: false
