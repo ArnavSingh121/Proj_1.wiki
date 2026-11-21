@@ -105,6 +105,20 @@ We target the ZED ROS 2 wrapper version **5.5.0**. Unknown parameter keys are si
 
 
 ### Sensor inputs
+The launch file uses **``/zed/zed_node/``** as the ZED topic prefix and passes the following inputs to RTAB-Map:
+| **Input** | **Topic** | 
+| --- | --- | 
+| Rectified RGB image | **``/zed/zed_node/rgb/color/rect/image``**| 
+| Registered depth image| **``/zed/zed_node/depth/depth_registered``** |
+| RGB camera calibration |**``/zed/zed_node/rgb/color/rect/camera_info``** | 
+| IMU measurements | **``/zed/zed_node/imu/data``** |
+| ZED odometry, when selected | **``/zed/zed_node/odom``** |
+
+The depth image as registered to the rectified RGB image by the ZED SDK. RTAB-Map is therefore configured to consume that RGB–depth pair and the corresponding RGB camera information.
+
+The processing frame is set to **``zed_camera_link``**, and **``use_sim_time``** is set to **``false``** for operation on the real drone.
+
+### Minimum-depth filtering
 The launch file defines a shared 0.3 m cutoff:
 ```
 python
@@ -114,8 +128,6 @@ SELF_FILTER = '--Grid/RangeMin 0.3 ' + ODOM_SELF_FILTER
 
 These arguments configure two downstream filtering settings:
 
-
-### Minimum-depth filtering
 | **Parameter** | **Value** | **Intended role** |
 | --- | --- | --- |
 | **``Grid/RangeMin``** | **``0.3``** m| Sets the minimum range for occupancy-grid observations. |
@@ -126,7 +138,7 @@ Both settings are passed through **``rtabmap_args``**. The visual minimum-depth 
 
 These thresholds **``match depth.min_depth: 0.3``** in **``zed_params.yaml``**. The driver and RTAB-Map therefore have consistent near-field cutoffs at their respective processing stages.
 
-The intent is to reduce observations of nearby drone components, such as propellers and landing gear. This is distance-based filtering rather than a mask of the drone’s geometry, so it does not guarantee removal of components beyond 0.3 m.
+The intent is to reduce observations of nearby drone components, such as propellers and landing gear. This is distance-based filtering rather than a mask of the drone’s geometry, so it does not guarantee removal of components beyond **0.3 m**.
 
 
 ### Synchronization and delivery settings
