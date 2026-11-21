@@ -290,7 +290,9 @@ The simulation odometry pipeline uses two files:
 * [sim/odom_relay.py](https://github.com/ArnavSingh121/Proj_1/blob/main/sim/odom_relay.py) implements the ROS 2 node, including subscriptions, publication, logging, and optional transform broadcasting.
 * [sim/sensor_checks.py](https://github.com/ArnavSingh121/Proj_1/blob/main/sim/sensor_checks.py) implements validation, covariance repair, and stream-staleness tracking without depending on ROS.
 
-The default data flow is:
+The default data flow is: 
+
+
 <img width="473" height="682" alt="image" src="https://github.com/user-attachments/assets/9a25d23e-4c4f-4262-956a-5dfce00c8288" />
 
 
@@ -311,3 +313,26 @@ For each accepted sample, it:
 Changing the frame identifiers does not numerically transform the pose or twist. Our implementation assumes the incoming values are already appropriate for the configured output frames.
 
 ### Sample validation
+The helper function **``odometry_problem()``** checks each sample before publication. If a check fails, the relay drops the sample rather than modifying its pose or timestamp.
+
+| **Check** | **Acceptance rules** | 
+| --- | --- | 
+| Finite values | All position components, quaternion components, and the timestamp must be finite. NaN and infinite values are rejected. |
+| Quaternion norm  | Optionally sources an additional ROS workspace.  | 
+| Timestamp order |The quaternion norm must differ from **``1.0``** by no more than **``0.01``** .|
+| **``GZ_IP``**  | The timestamp must not be earlier than the previous accepted sample. Equal timestamps are allowed. |
+| Position continuity  | Displacement from the previous accepted position must not exceed **``max_speed × elapsed_time + 0.05 m``** .  |  
+
+The default **``max_speed``** is **20 m/s** . The additional **0.05 m** provides displacement tolerance, including for samples with identical timestamps.
+
+The position-continuity rule is:
+
+<img width="352" height="48" alt="image" src="https://github.com/user-attachments/assets/0987f2a6-1805-496c-b885-183469756661" />
+
+Here, 𝑝<sub>last</sub> and 𝑡<sub>last</sub> refer to the previous accepted sample, not simply the previous received message. Rejected samples do not update this reference.
+
+The first accepted sample is checked for finite values and quaternion norm, but has no previous sample against which to check timestamp order or displacement.
+
+The relay does not normalize quaternions or smooth position data.
+
+### Covariance Repair
