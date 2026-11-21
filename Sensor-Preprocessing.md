@@ -60,3 +60,8 @@ depth:
 
     publish_disparity: false  
 ```
+
+It is a distance cutoff, not an object-specific mask: drone components beyond the cutoff may still appear, and nearby external objects are also excluded.  
+
+
+The driver publishes a depth map but does not publish a point cloud, depth-confidence image, or disparity image. The intended pipeline supplies RGB and registered depth to RTAB-Map, which handles point-cloud generation instead of using a driver-published cloud.
