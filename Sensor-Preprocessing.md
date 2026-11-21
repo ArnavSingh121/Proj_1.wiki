@@ -34,7 +34,7 @@ Our configuration enables the rectified RGB image output and disables additional
 | --- | --- | --- |
 | **``video.publish_rgb``** | **``true``**| 
 | **``video.publish_left_right``** | **``false``** | 
-| **``video.publish_raw``** |**``'false'``** | 
+| **``video.publish_raw``** |**``false``** | 
 | **``video.publish_gray``** | **``false``** |
 | **``video.publish_stereo``** | **``false``** |
 
@@ -48,17 +48,12 @@ yaml
 
 depth:  
 
-    depth_mode: 'NEURAL_LIGHT'  
-
-    min_depth: 0.3  
-
-    publish_depth_map: true  
-
-    publish_point_cloud: false  
-
-    publish_depth_confidence: false  
-
-    publish_disparity: false  
+    **depth_mode**: 'NEURAL_LIGHT'  
+    **min_depth**: 0.3  
+    **publish_depth_map**: true  
+    **publish_point_cloud**: false  
+    **publish_depth_confidence**: false  
+    **publish_disparity**: false  
 ```
 
 It is a distance cutoff, not an object-specific mask: drone components beyond the cutoff may still appear, and nearby external objects are also excluded.  
@@ -81,3 +76,10 @@ pos_tracking:
 This makes the ZED’s visual-inertial odometry available for the pipeline. Whether RTAB-Map uses that odometry or its own odometry is controlled separately by the launch configuration through **``use_zed_odometry``**.
 
 Raw IMU, magnetometer, barometer, and temperature outputs are disabled:
+| **Sensor output** | **Enabled** 
+| --- | --- | --- |
+| **``IMU``** | **``Yes``**| 
+| **``RAW IMU``** | **``No``** | 
+| **``Magnetometer``** |**``No'``** | 
+| **``Barometer``** | **``No``** |
+| **``Temperature``** | **``No``** |
