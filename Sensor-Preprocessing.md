@@ -119,7 +119,10 @@ python
 ```
 * **``approx_sync: false``** selects exact rather than approximate synchronization. The configuration assumes that the RGB and registered depth images originate from the same ZED capture and have matching timestamps.
 * **``qos: 1``** selects the reliable-delivery setting used by this launch configuration.
-***``wait_imu_to_init: true``** configures initialization to wait for IMU data.
+* **``wait_imu_to_init: true``** configures initialization to wait for IMU data.
+
+These settings control how RTAB-Map receives and initializes from sensor data but, they do not modify image resolution or pixel values.
+
 ### Odometry selection
 The **``use_zed_odometry``** launch argument selects the odometry source. Its default is **``true``**.
 
