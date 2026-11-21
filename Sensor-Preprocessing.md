@@ -242,7 +242,7 @@ The script bridges the following streams:
 |  **``WORLD``** | **``default_warehouse``**| Selects the world name used in world-specific topic paths. It must match the running simulation. |
 | **``ROS_OVERLAY``**  | Unset | Optionally sources an additional ROS workspace.  | 
 | **``FASTRTPS_DEFAULT_PROFILES_FILE``**  |**``fastdds.xml`** beside the script |Selects the Fast DDS profile file while preserving an existing user setting.|
-| **``GZ_IP``**  | **``127.0.0.1``** | **``/uav/rgb/image``** |  Uses the loopback address for Gazebo communication unless overridden. |
+| **``GZ_IP``**  | **``127.0.0.1``**  |  Uses the loopback address for Gazebo communication unless overridden. |
 | **``XDG_RUNTIME_DIR``**  | **``/tmp``** when unset or empty | Determines where the generated bridge configuration is stored.  |  
 
 
@@ -336,3 +336,67 @@ The first accepted sample is checked for finite values and quaternion norm, but 
 The relay does not normalize quaternions or smooth position data.
 
 ### Covariance Repair
+
+The relay applies **``with_covariance()``** separately to the pose and twist covariance arrays.
+
+The helper expects a flattened 6 × 6 matrix containing 36 values. If the array length is incorrect, it starts with a zero-filled 36-element array. It then examines the six diagonal entries.
+
+Each diagonal entry is retained only if it is finite and strictly positive. Otherwise, it is replaced with the configured default:
+
+| **Diagonal entries** | **Default replacement** | 
+| --- | --- | 
+| First three, representing linear components | **''1e-4''** |
+| Last three, representing angular components | **''1e-4''**  | 
+
+For pose covariance, these defaults correspond to standard deviations of **0.01 m** for position and **0.01 rad**, approximately **0.57°**, for orientation. The same numerical defaults are also applied to twist covariance.
+
+This handles all-zero covariance as well as individual zero, negative, NaN, or infinite diagonal entries. These replacement values are fixed assumptions; they are not uncertainty estimates calculated from the simulated motion.
+
+Off-diagonal entries are left unchanged when the input has the expected length. The helper therefore repairs diagonal entries rather than validating the entire covariance matrix.
+
+### Frame identifiers and optional transforms
+The output frames default to:
+```
+header.frame_id: odom
+child_frame_id:  base_link
+```
+Transform broadcasting is disabled by default. When **``publish_tf``** is enabled, each accepted sample also produces an **``odom → base_link``** transform using the accepted position, orientation, and original timestamp.
+
+Rejected samples produce neither an output odometry message nor a transform.
+
+### Missing-data monitoring
+The relay checks stream staleness every 0.5 seconds. The default timeout is **1.0 second**.
+
+When the elapsed time since the last incoming message exceeds the timeout, the relay logs a warning. It reports this transition once rather than repeating the warning on every timer callback. When messages arrive again, it logs:
+
+```
+Odometry resumed
+```
+
+The arrival tracker is updated before sample validation. Consequently, a stream of invalid messages still counts as an active input stream, even if every sample is rejected and **``/uav/odom_checked``** receives no new output.
+
+Before any message has arrived, the timeout is measured from the first staleness check. Warning timing also depends on the **0.5 second** checking interval.
+
+### Parameters
+| **Parameter* | **Default** | **Purpose** | 
+| --- | --- | --- | 
+|  **``input``** | **``/uav/odom``**| Incoming odometry topic. |
+| **``output``**  | **``/uav/odom_checked``** | Validated odometry topic. | 
+| **``odom_frame``**  |**``odom`** |Output parent-frame identifier.|
+| **``base_frame``**  | **``base_link``** | Output child-frame identifier.. |
+| **``publish_tf``**  | **``false``** | Enables transform broadcasting for accepted samples. |  
+| **``max_speed``**  | **``20.0``** | Displacement-check speed limit in m/s. | 
+| **``timeout``**  | **``1.0``** | Incoming-message silence threshold in seconds | 
+
+### Error handling and limitations
+
+Samples rejected by the validation checks increment a cumulative dropped-sample counter. Warning messages include the rejection reason and the counter, with logging throttled to once every two seconds.
+
+The subscription callback also catches exceptions raised during processing and logs an error, allowing the node to continue handling subsequent messages. These exception-path failures do not increment the validation-rejection counter.
+
+The current implementation has several boundaries:
+* Twist values are copied without finite-value or plausibility checks.
+* Orientation validation checks quaternion norm, but not sudden rotational changes.
+* Covariance repair does not sanitize off-diagonal entries.
+* Frame identifiers are replaced without applying a coordinate transformation.
+* The accepted-sample history is not automatically reset after a backward simulation-time jump or a large position reset. Subsequent messages continue to be compared against the last accepted sample.
