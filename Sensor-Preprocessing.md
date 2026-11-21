@@ -77,7 +77,7 @@ This makes the ZED’s visual-inertial odometry available for the pipeline. Whet
 
 Raw IMU, magnetometer, barometer, and temperature outputs are disabled:
 | **Sensor output** | **Enabled** 
-| --- | --- 
+| --- | --- |
 | **``IMU``** | **``Yes``**| 
 | **``RAW IMU``** | **``No``** | 
 | **``Magnetometer``** |**``No'``** | 
