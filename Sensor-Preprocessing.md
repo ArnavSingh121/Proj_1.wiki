@@ -102,7 +102,9 @@ yaml
 We target the ZED ROS 2 wrapper version **5.5.0**. Unknown parameter keys are silently ignored. Consequently, the values in this file follow this  intended configuration; checking the running driver’s parameters and published topics is necessary to confirm that the overrides have taken effect.
 
 # Jetson: RTAB-Map Input Configuration
+The launch file [jetson/zed_rtabmap.launch.py](https://github.com/ArnavSingh121/Proj_1/blob/main/jetson/zed_rtabmap.launch.py) connects the ZED camera outputs to RTAB-Map. It loads the camera-driver overrides from [jetson/zed_params.yaml](https://github.com/ArnavSingh121/Proj_1/blob/main/jetson/zed_params.yaml) and configures how RTAB-Map receives and uses the resulting sensor data.
 
+This file does not implement a separate preprocessing node. Instead, it configures downstream depth filtering, input synchronization, message-delivery settings, and odometry selection.
 
 ### Sensor inputs
 The launch file uses **``/zed/zed_node/``** as the ZED topic prefix and passes the following inputs to RTAB-Map:
@@ -119,7 +121,7 @@ The depth image as registered to the rectified RGB image by the ZED SDK. RTAB-Ma
 The processing frame is set to **``zed_camera_link``**, and **``use_sim_time``** is set to **``false``** for operation on the real drone.
 
 ### Minimum-depth filtering
-The launch file defines a shared 0.3 m cutoff:
+The launch file defines a shared **0.3 m** cutoff:
 ```
 python
 ODOM_SELF_FILTER = '--Vis/MinDepth 0.3'
