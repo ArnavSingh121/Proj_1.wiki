@@ -10,4 +10,4 @@ The real drones sensor preprocessing is distributed across the ZED camera driver
 
 The ZED driver configuration in [jetson/zed_params.yaml](https://github.com/ArnavSingh121/Proj_1/blob/main/jetson/zed_params.yaml) controls image capture and publication rates, image downscaling, depth generation, sensor outputs, and camera based odometery. It is configured to provide the inputs intended for RTAB-Map while disabling unsued outputs and processing modules.
 
-##### Image capture and publication
+### Image capture and publication
