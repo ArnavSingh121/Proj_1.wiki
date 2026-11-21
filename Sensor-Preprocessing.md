@@ -122,6 +122,13 @@ These arguments configure two downstream filtering settings:
 | **``Vis/MinDepth``** | **``0.3``** m | Sets the minimum depth for visual-estimation features. |
 
 
+Both settings are passed through **``rtabmap_args``**. The visual minimum-depth setting is also passed through **``odom_args``** for RTAB-Map’s own visual odometry when that mode is enabled.
+
+These thresholds **``match depth.min_depth: 0.3``** in **``zed_params.yaml``**. The driver and RTAB-Map therefore have consistent near-field cutoffs at their respective processing stages.
+
+The intent is to reduce observations of nearby drone components, such as propellers and landing gear. This is distance-based filtering rather than a mask of the drone’s geometry, so it does not guarantee removal of components beyond 0.3 m.
+
+
 ### Synchronization and delivery settings
 The launch file configures:
 ```
