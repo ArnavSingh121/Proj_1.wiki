@@ -105,9 +105,22 @@ We target the ZED ROS 2 wrapper version **5.5.0**. Unknown parameter keys are si
 
 
 ### Sensor inputs
+The launch file defines a shared 0.3 m cutoff:
+```
+python
+ODOM_SELF_FILTER = '--Vis/MinDepth 0.3'
+SELF_FILTER = '--Grid/RangeMin 0.3 ' + ODOM_SELF_FILTER
+```
+
+These arguments configure two downstream filtering settings:
 
 
 ### Minimum-depth filtering
+| **Parameter** | **Value** | **Intended role** |
+| --- | --- | --- |
+| **``Grid/RangeMin``** | **``0.3``**m| Sets the minimum range for occupancy-grid observations. |
+| **``Vis/MinDepth``** | **``0.3``**m | Sets the minimum depth for visual-estimation features. |
+
 
 ### Synchronization and delivery settings
 The launch file configures:
