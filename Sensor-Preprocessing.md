@@ -42,11 +42,21 @@ This  keeps the image outputs focused on the RGB stream  used with depth data ra
  
 ### Depth processing
 Depth generation uses **``NEURAL_LIGHT``**. The driver is also configured with a minimum dept of 0.3m, excluding nearer depth measurements from the usuable depth output. This is to ensure that the drone itself wasn't being included as part of the environment.
-  
-depth:
-    depth_mode: 'NEURAL_LIGHT'
-    min_depth: 0.3
-    publish_depth_map: true
-    publish_point_cloud: false
-    publish_depth_confidence: false
-    publish_disparity: false
+
+```
+yaml  
+
+depth:  
+
+    depth_mode: 'NEURAL_LIGHT'  
+
+    min_depth: 0.3  
+
+    publish_depth_map: true  
+
+    publish_point_cloud: false  
+
+    publish_depth_confidence: false  
+
+    publish_disparity: false  
+```
