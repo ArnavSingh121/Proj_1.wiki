@@ -199,11 +199,11 @@ The script bridges the following streams:
 | Simulation clock | **``/world/${WORLD}/clock``** | **``/clock``** |  **''rosgraph_msgs/msg/Clock'** |
 
 
-'''
+```
 CAM=/world/${WORLD}/model/x500_depth_0/link/camera_link/sensor/IMX214
 
 IMU=/world/${WORLD}/model/x500_depth_0/link/base_link/sensor/imu_sensor/imu
-'''
+```
 
 The odometry input is explicitly the model’s ground-truth odometry topic, rather than a PX4 odometry topic.
 
