@@ -27,7 +27,7 @@ The resulting image dimensions therefore depend on the camera model and capture 
 
 
 ### Image outputs
-The configuration enables the rectified RGB image output and disables additional image variants that are not needed by the intended pipeline.
+Our configuration enables the rectified RGB image output and disables additional image variants that are not needed by the intended pipeline.
 
 
 | **Parameter** | **Value** 
@@ -65,3 +65,19 @@ It is a distance cutoff, not an object-specific mask: drone components beyond th
 
 
 The driver publishes a depth map but does not publish a point cloud, depth-confidence image, or disparity image. The intended pipeline supplies RGB and registered depth to RTAB-Map, which handles point-cloud generation instead of using a driver-published cloud.
+
+### IMU and odometry
+Our configuration enables IMU output and ZED positional tracking with IMU fusion:
+```
+yaml
+sensors:
+    publish_imu: true
+    publish_imu_raw: false
+
+pos_tracking:
+    pos_tracking_enabled: true
+    imu_fusion: true
+```
+This makes the ZED’s visual-inertial odometry available for the pipeline. Whether RTAB-Map uses that odometry or its own odometry is controlled separately by the launch configuration through **``use_zed_odometry``**.
+
+Raw IMU, magnetometer, barometer, and temperature outputs are disabled:
