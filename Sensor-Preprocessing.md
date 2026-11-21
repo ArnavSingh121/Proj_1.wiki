@@ -30,7 +30,7 @@ The resulting image dimensions therefore depend on the camera model and capture 
 Our configuration enables the rectified RGB image output and disables additional image variants that are not needed by the intended pipeline.
 
 
-| **Parameter** | **Value** 
+| **Parameter** | **Value** |
 | --- | --- | 
 | **``video.publish_rgb``** | **``true``**| 
 | **``video.publish_left_right``** | **``false``** | 
@@ -76,10 +76,33 @@ pos_tracking:
 This makes the ZED’s visual-inertial odometry available for the pipeline. Whether RTAB-Map uses that odometry or its own odometry is controlled separately by the launch configuration through **``use_zed_odometry``**.
 
 Raw IMU, magnetometer, barometer, and temperature outputs are disabled:
-| **Sensor output** | **Enabled** 
+| **Sensor output** | **Enabled** |
 | --- | --- |
 | **``IMU``** | **``Yes``**| 
 | **``RAW IMU``** | **``No``** | 
-| **``Magnetometer``** |**``No'``** | 
+| **``Magnetometer``** |**``No``** | 
 | **``Barometer``** | **``No``** |
 | **``Temperature``** | **``No``** |
+
+### Disabled processing modules
+The following ZED modules are explicitiy disabled:
+
+| **Module** | *Configuration** |
+| --- | --- |
+| **``Mapping``** | **``mapping.mapping_enabled: false``**| 
+| **``Object Detection``** | **``object_detection.od_enabled: false``** | 
+| **``Body tracking``** |**``body_tracking.bt_enabled: false``** | 
+| **``Streaming Server``** | **``stream_server.stream_enabled: false``** |
+
+Our configuration leaves mapping to RTAB-Map and avoids enabling unrleated ZED processing features.
+
+### Configuration scope and verification
+
+The **YAML** uses the ROS 2 wildcard parameter scope.
+```
+yaml
+/**:
+    ros__parameters:
+```
+We target the ZED ROS 2 wrapper version **5.5.0**. Unknown parameter keys are silently ignored. Consequently, the values in this file follow this  intended configuration; checking the running driver’s parameters and published topics is necessary to confirm that the overrides have taken effect.
+
