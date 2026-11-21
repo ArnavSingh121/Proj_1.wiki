@@ -1,8 +1,3 @@
-One of the precautionary measures we took when mapping out our environment was ensuring that the drone itself wasn't being included as parts of the environment. To account for this, the camera ignores anything closer than 0.3 meters away from the sensor.
-
-
-PLACEHOLDER
-
 Preprocessing is handled differently on the real drone and SIM the following sections will go into detail about how preprocessing works for both. 
 
 # Jetson: ZED Camera Preprocessing
@@ -106,3 +101,31 @@ yaml
 ```
 We target the ZED ROS 2 wrapper version **5.5.0**. Unknown parameter keys are silently ignored. Consequently, the values in this file follow this  intended configuration; checking the running driver’s parameters and published topics is necessary to confirm that the overrides have taken effect.
 
+# Jetson: RTAB-Map Input Configuration
+
+
+### Sensor inputs
+
+
+### Minimum-depth filtering
+
+### Odometry selection
+The **``use_zed_odometry``** launch argument selects the odometry source. Its default is **``true``**.
+
+| **Setting** | **ZED odometry mode** | **RTAB-Map visual odometry mode** |
+| --- | --- | --- |
+| **``general.grab_frame_rate``** | **``true``**| **``false``**  |
+| **``general.pub_frame_rate``** | **``	false``** | **``true``**  |
+| **``general.pub_resolution``** |**``/zed/zed_node/odom``** | **``odom``** |
+| **``general.pub_downscale_factor``** | **``false``** | **``false``** |
+
+When use_zed_odometry is false, RTAB-Map’s visual odometry is enabled and receives the Vis/MinDepth 0.3 argument. The launch file also disables the ZED’s odometry transform publication in this mode.
+
+In both modes, ZED map-transform publication is disabled:
+
+```
+python
+'publish_map_tf': 'false',
+```
+
+The configuration assigns publication of the **``map → odom``** transform to RTAB-Map.
