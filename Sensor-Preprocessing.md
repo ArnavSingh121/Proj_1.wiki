@@ -281,3 +281,6 @@ The script identifies a Gazebo Harmonic-compatible bridge installation as a prer
 Its header specifies **``ros-humble-ros-gzharmonic``** , or a compatible source-built bridge supplied through **``ROS_OVERLAY``**, and warns against using the default Fortress-targeted bridge for this setup.
 
 ### Boundary with preprocessing
+Our script converts message types and maps topic names. It does not implement checks for invalid sensor values, repair odometry covariance, reject motion discontinuities, or apply the **0.3 m** depth cutoff.
+
+Those responsibilities are documented separately in the odometry-validation and RTAB-Map configuration sections.
