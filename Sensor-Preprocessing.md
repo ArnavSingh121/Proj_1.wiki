@@ -17,7 +17,7 @@ Published images use a custom resolution with a downscale factor of **2.0**, red
 
 | **Parameter** | **Value** | **Purpose** |
 | --- | --- | --- |
-| ``general.grab_frame_rate`` | ``30``| Sets the camera capture rate. |
+| **``general.grab_frame_rate``** | ``30``| Sets the camera capture rate. |
 | ``general.pub_frame_rate`` | ``15.0`` | Sets the image publication rate. |
 | ``general.pub_resolution`` |``'CUSTOM'`` | Enables custom publication scaling. |
 | ``general.pub_downscale_factor`` | ``2.0`` | Halves the published image width and height.|
