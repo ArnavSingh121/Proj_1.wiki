@@ -109,13 +109,24 @@ We target the ZED ROS 2 wrapper version **5.5.0**. Unknown parameter keys are si
 
 ### Minimum-depth filtering
 
+### Synchronization and delivery settings
+
 ### Odometry selection
 The **``use_zed_odometry``** launch argument selects the odometry source. Its default is **``true``**.
-
+The launch file configures:
+```
+python
+'approx_sync': 'false',
+'qos': '1',
+'wait_imu_to_init': 'true',
+```
+* **``approx_sync: false``** selects exact rather than approximate synchronization. The configuration assumes that the RGB and registered depth images originate from the same ZED capture and have matching timestamps.
+* **``qos: 1``** selects the reliable-delivery setting used by this launch configuration.
+***``wait_imu_to_init: true``** configures initialization to wait for IMU data.
 | **Setting** | **ZED odometry mode** | **RTAB-Map visual odometry mode** |
 | --- | --- | --- |
 | **``general.grab_frame_rate``** | **``true``**| **``false``**  |
-| **``general.pub_frame_rate``** | **``	false``** | **``true``**  |
+| **``general.pub_frame_rate``** | **``false``** | **``true``**  |
 | **``general.pub_resolution``** |**``/zed/zed_node/odom``** | **``odom``** |
 | **``general.pub_downscale_factor``** | **``false``** | **``false``** |
 
