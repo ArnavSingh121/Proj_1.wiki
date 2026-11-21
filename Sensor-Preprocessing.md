@@ -246,6 +246,38 @@ The script bridges the following streams:
 | **``XDG_RUNTIME_DIR``**  | **``/tmp``** when unset or empty | Determines where the generated bridge configuration is stored.  |  
 
 
-The Fast DDS profile as supports shared-memory transport for camera images. The profile’s actual settings are defined in sim/fastdds.xml, not in this script.
+The Fast DDS profile as supports shared-memory transport for camera images. The profile’s actual settings are defined in **``sim/fastdds.xml``** , not in this script.
 
 The default loopback setting is intended to match the Gazebo instance started by PX4 and avoid dependence on changes to the Wi-Fi interface.
+
+### Generated configuration and startup
+The bridge configuration is written to:
+
+```
+${XDG_RUNTIME_DIR:-/tmp}/proj1_bridge_${WORLD}.yaml
+```
+
+The script then starts the bridge with:
+```
+bash
+ros2 run ros_gz_bridge parameter_bridge \
+  --ros-args -p config_file:="$CONFIG"
+```
+
+Run it using the default world:
+```
+bash
+./sim/bridge.sh
+```
+
+Or select the world used by the simulator:
+```
+bash
+WORLD=walls ./sim/bridge.sh
+```
+
+The script identifies a Gazebo Harmonic-compatible bridge installation as a prerequisite. 
+
+Its header specifies **``ros-humble-ros-gzharmonic``** , or a compatible source-built bridge supplied through **``ROS_OVERLAY``**, and warns against using the default Fortress-targeted bridge for this setup.
+
+### Boundary with preprocessing
