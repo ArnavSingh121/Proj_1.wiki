@@ -8,7 +8,7 @@ Preprocessing is handled differently on the real drone and SIM the following sec
 # Jetson: ZED Camera Preprocessing
 The real drones sensor preprocessing is distributed across the ZED camera driver configuration and the RTAB-MAP launch settings rather tahn implemented in a dedicated preproccessing node.
 
-The ZED driver configuration in [jetson/zed_params.yaml](https://github.com/ArnavSingh121/Proj_1/blob/main/jetson/zed_params.yaml) controls image capture and publication rates, image downscaling, depth generation, sensor outputs, and camera based odometery. It is configured to provide the inputs intended for RTAB-Map while disabling unsued outputs and processing modules.
+The ZED driver configuration in ``[jetson/zed_params.yaml]``(https://github.com/ArnavSingh121/Proj_1/blob/main/jetson/zed_params.yaml) controls image capture and publication rates, image downscaling, depth generation, sensor outputs, and camera based odometery. It is configured to provide the inputs intended for RTAB-Map while disabling unsued outputs and processing modules.
 
 ### Image capture and publication
 The camera is configured to capture at **30 fps** and publish images at **15 fps**. This separates the camera’s acquisition rate from the image rate supplied to downstream processing.
