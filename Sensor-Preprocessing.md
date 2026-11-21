@@ -118,8 +118,8 @@ These arguments configure two downstream filtering settings:
 ### Minimum-depth filtering
 | **Parameter** | **Value** | **Intended role** |
 | --- | --- | --- |
-| **``Grid/RangeMin``** | **``0.3``**m| Sets the minimum range for occupancy-grid observations. |
-| **``Vis/MinDepth``** | **``0.3``**m | Sets the minimum depth for visual-estimation features. |
+| **``Grid/RangeMin``** | **``0.3``** m| Sets the minimum range for occupancy-grid observations. |
+| **``Vis/MinDepth``** | **``0.3``** m | Sets the minimum depth for visual-estimation features. |
 
 
 ### Synchronization and delivery settings
