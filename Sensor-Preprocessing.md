@@ -210,3 +210,42 @@ The odometry input is explicitly the model’s ground-truth odometry topic, rath
 
 ### On-demand topic conversion
 
+Every topic entry includes
+
+```
+yaml
+
+direction: GZ_TO_ROS
+lazy: true
+```
+
+This configures on-demand bridging so that topic conversion occurs only while a ROS subscriber needs the stream. In particular, the depth point cloud at **``/uav/points``** can remain available without being continuously converted when unused.
+
+We identified unused point-cloud conversion as a significant source of processing overhead in this setup. This bridge build requires **``lazy: true``** in each topic’s configuration entry rather than a command-line **``lazy:=true``** setting.
+
+Lazy bridging avoides unnecessary bridge-side conversion. It does **not** make the entire sensor stream cost-free. The script does not disable Gazebo’s sensor generation.
+
+
+
+### Environment and transport configuration
+The script sources ROS 2 Humble and can optionally source an additional workspace
+```
+bash
+source /opt/ros/humble/setup.bash
+if [ -n "${ROS_OVERLAY:-}" ]; then source "$ROS_OVERLAY"; fi
+```
+
+The configurable environment variables are:
+The script bridges the following streams:
+| **Variable** | **Default** | **Purpose** | 
+| --- | --- | --- | 
+|  **``WORLD``** | **``default_warehouse``**| Selects the world name used in world-specific topic paths. It must match the running simulation. |
+| **``ROS_OVERLAY``**  | Unset | Optionally sources an additional ROS workspace.  | 
+| **``FASTRTPS_DEFAULT_PROFILES_FILE``**  |**``fastdds.xml`** beside the script |Selects the Fast DDS profile file while preserving an existing user setting.|
+| **``GZ_IP``**  | **``127.0.0.1``** | **``/uav/rgb/image``** |  Uses the loopback address for Gazebo communication unless overridden. |
+| **``XDG_RUNTIME_DIR``**  | **``/tmp``** when unset or empty | Determines where the generated bridge configuration is stored.  |  
+
+
+The Fast DDS profile as supports shared-memory transport for camera images. The profile’s actual settings are defined in sim/fastdds.xml, not in this script.
+
+The default loopback setting is intended to match the Gazebo instance started by PX4 and avoid dependence on changes to the Wi-Fi interface.
