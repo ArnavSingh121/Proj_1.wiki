@@ -428,7 +428,7 @@ The **``odometry``** argument accepts **``visual``** or **``sim``**. Other value
 
 | *Setting* | **``odometry:=visual``** | **``odometry:=sim``** | 
 | --- | --- | --- | 
-|  Default mode | yes | No |
+|  Default mode | Yes | No |
 | Odometry source used by RTAB-Map  | RTAB-Map visual odometry | Validated Gazebo ground-truth odometry | 
 | **``visual_odometry``** argument |**``true``** | **``false``** |
 | Checked simulated odometry | **``odom``**| **``/uav/odom_checked``** |
@@ -437,3 +437,121 @@ The **``odometry``** argument accepts **``visual``** or **``sim``**. Other value
 The odometry relay runs in both modes and continues checking **``/uav/odom``** . In visual mode, however, its checked output is not selected as RTAB-Map’s odometry input.
 
 This distinction separates evaluation of the visual estimate from mapping with simulated ground-truth odometry.
+
+
+### Minimum-depth filtering
+The simulation uses the same minimum-depth settings as the Jetson configuration:
+
+```
+python
+ODOM_SELF_FILTER = '--Vis/MinDepth 0.3'
+SELF_FILTER = '--Grid/RangeMin 0.3 ' + ODOM_SELF_FILTER
+```
+| **Parameter** | **Value** | **Intended role** | 
+| --- | --- | --- |
+| **``Grid/RangeMin``** argument |**``0.3``** m | Minimum range for occupancy-grid observations |
+| **``Vis/MinDepth``** | **``0.3``** m | Minimum depth for visual-estimation features |
+
+Both settings are passed to RTAB-Map through **``rtabmap_args``** . The visual minimum-depth setting is also passed to the visual odometry configuration through **``odom_args``**.
+
+These settings are intended to reduce near-field observations of the drone’s own structure. They are distance thresholds, not a geometric mask of the drone, and do not guarantee removal of components beyond the cutoff.
+
+Unlike the Jetson configuration, the supplied simulation launch file does not configure a camera-driver minimum-depth setting. It applies these limits downstream through RTAB-Map.
+
+### Visual-odometry recovery
+The visual odometry arguments include:
+
+```
+--Odom/ResetCountdown 1
+```
+
+This configures the reset countdown to **``1``** , with the stated intent of recovering promptly after visual tracking is lost.
+
+This setting applies to RTAB-Map’s visual odometry, not to the checked Gazebo odometry used in **``sim``** mode. It should not be described as guaranteeing successful recovery or reconnection of map segments.
+
+
+### Synchronization and simulation time
+The input configuration uses approximate synchronization:
+
+```
+python
+'approx_sync': 'true',
+'approx_sync_max_interval': '0.02',
+'use_sim_time': 'true',
+```
+
+The maximum synchronization interval is **0.02 seconds** , or **20 ms** . Unlike the Jetson configuration’s exact synchronization, the simulation configuration permits a limited timestamp difference between synchronized inputs.
+
+Simulation time is explicitly enabled for:
+* RTAB-Map through the included launch file.
+* The odometry relay.
+* The static-transform publishers.
+* The flight recorder, when enabled.
+* The bridge supplies the simulation clock on /clock.
+
+
+### Mapping processing rate
+
+The **``detection_rate``** argument defaults to **``2``** and is passed as:
+
+```
+--Rtabmap/DetectionRate 2
+```
+
+This configures a target RTAB-Map detection-processing rate of **2 Hz** . It is separate from sensor publication and visual-odometry processing; the launch file does not reduce camera publication to **2 Hz** .
+
+The configured rate should not be treated as a guarantee that the map changes exactly twice per second.
+
+### Optional lidar input
+
+With **``lidar:=true``** , the launch file adds:
+
+```
+python
+'subscribe_scan_cloud': 'true',
+'scan_cloud_topic': '/uav/lidar/points',
+```
+
+It also appends:
+```
+--Grid/Sensor 2
+```
+
+The configuration identifies this as occupancy-grid generation using both lidar and depth-camera data.
+Enabling lidar also starts the **``base_link → lidar_link``** static-transform publisher and adds the lidar topic to the flight recording list. It does not change the selected odometry mode.
+
+### Optional ray tracing
+Our file declares **``ray_tracing``** as disabled by default. When enabled, it appends:
+
+```
+--Grid/RayTracing true
+```
+The option is intended to mark free space along sensor rays rather than representing only observed occupied endpoints. It affects occupancy-grid generation, not the input images or odometry validation rules.
+
+### Sensor-frame transforms
+RTAB-Map uses **``base_link``** as its processing frame. Static transforms describe the camera and optional lidar placement relative to that frame.
+
+| **Transform** | **Translation 𝑥,𝑦,𝑧, metres** | **Rotation** | 
+| --- | --- | --- |
+| **``base_link → camera_optical_frame``** |**``(0.13233, 0.0, 0.26078)``**  | Roll **``-1.5708``** , pitch **``0``** , yaw **``-1.5708``** radians |
+| **``base_link → lidar_link``** | **``(0.0, 0.0, 0.346)``**  | No rotation explicitly supplied |
+
+The camera transform is always published. Its optical-frame convention is identified in the code as 
+𝑧 forward,  𝑥 right, and 𝑦 down.
+
+The lidar transform is published only when lidar is enabled. Its translation includes the sensor offset because the code identifies the point measurements as originating at the sensor.
+
+### Relevant launch arguments
+
+| **Argument** | **Default** | **Purpose** | 
+| --- | --- | --- |
+| **``odometry``** |**``visual``**  | Selects visual or checked simulated odometry |
+| **``lidar``** | **``false``**  | Enables the lidar point-cloud input |
+
+
+
+With the default **``new_map:=true``** , the launch arguments request deletion of the existing database at the configured path on startup. Use **``new_map:=false``**  when intending to continue an existing map.
+
+### Boundary with other simulation components
+The simulation pipeline divides responsibilities across three stages:
+
