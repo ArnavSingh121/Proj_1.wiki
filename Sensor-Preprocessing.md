@@ -560,3 +560,7 @@ With the default **``new_map:=true``** , the launch arguments request deletion o
 ### Boundary with other simulation components
 The simulation pipeline divides responsibilities across three stages:
 
+<img width="881" height="590" alt="image" src="https://github.com/user-attachments/assets/2c26fca2-55a3-4dd9-8ac8-ecf6628a98b3" />
+
+
+The bridge handles transport and message conversion. The relay validates simulated odometry and repairs covariance entries. The RTAB-Map launch configuration selects inputs and configures synchronization, downstream filtering, mapping options, and frame relationships.
