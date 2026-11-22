@@ -566,3 +566,18 @@ The simulation pipeline divides responsibilities across three stages:
 The bridge handles transport and message conversion. The relay validates simulated odometry and repairs covariance entries. The RTAB-Map launch configuration selects inputs and configures synchronization, downstream filtering, mapping options, and frame relationships.
 
 # Laptop: CPU-Based ZED Preprocessing (No NVIDIA GPU)
+The script [zed_usb/zed_usb_publisher.py](https://github.com/ArnavSingh121/Proj_1/blob/main/zed_usb/zed_usb_publisher.py) provides a CPU-based RGB-D input path for a ZED camera connected over USB. It reads side-by-side stereo video through OpenCV, loads the camera’s factory calibration, rectifies the stereo images, and computes depth using OpenCV’s StereoSGBM matcher.
+
+Unlike the Jetson configuration, this path does not use the ZED SDK’s neural depth processing. It publishes rectified color, computed depth, and camera information under the topic names used by the ZED ROS 2 wrapper.
+
+
+### Processing pipeline
+
+<img width="611" height="600" alt="image" src="https://github.com/user-attachments/assets/d63f643e-c5ad-4236-a8de-6bc91bf676f7" />
+
+### Camera discovery and capture
+By default, the node searches Linux video devices for the first device whose name begins with **``ZED``**. It scans device names in numeric order to avoid selecting a later metadata device before the capture device.
+
+The camera serial number is obtained separately from the USB HID interface. A specific video device can be selected through the **``device``** parameter, but the startup process still requires a detected serial number for calibration lookup.
+
+The node requests side-by-side video at the selected resolution:
