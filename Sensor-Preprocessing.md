@@ -564,3 +564,5 @@ The simulation pipeline divides responsibilities across three stages:
 
 
 The bridge handles transport and message conversion. The relay validates simulated odometry and repairs covariance entries. The RTAB-Map launch configuration selects inputs and configures synchronization, downstream filtering, mapping options, and frame relationships.
+
+# Laptop: CPU-Based ZED Preprocessing (No NVIDIA GPU)
