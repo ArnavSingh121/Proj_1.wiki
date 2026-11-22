@@ -581,3 +581,89 @@ By default, the node searches Linux video devices for the first device whose nam
 The camera serial number is obtained separately from the USB HID interface. A specific video device can be selected through the **``device``** parameter, but the startup process still requires a detected serial number for calibration lookup.
 
 The node requests side-by-side video at the selected resolution:
+| **Resolution setting** | **Requested stereo frame** | **Per-eye image** | 
+| --- | --- | --- |
+| **``VGA``** | 1344 × 376  | 672 × 376 |
+| **``HD720``** | 2560 × 720 | 1280 × 720 |
+| **``HD1080``** | 3840 × 1080 | 1920 × 1080 |
+| **``HD2K``** | 4416 × 1242 | 2208 x 1242 |
+
+
+The default is **``VGA``** with a requested capture rate of **30 fps**. The node uses the actual dimensions returned by the camera to select calibration and warns when they differ from the requested dimensions.
+
+The requested capture rate is not a guaranteed publication rate. Each output requires image rectification and CPU stereo matching, and the script publishes frames as they finish processing.
+
+### Factory calibration
+
+
+Calibration is loaded from:
+```
+<calib_dir>/SN<serial>.conf
+```
+
+The default calibration directory is:
+```
+~/.local/share/zed/settings
+```
+
+If the file is missing, the node attempts to download factory calibration using the detected serial number.
+
+Downloads are first written to a temporary **``.part file``** . The downloader checks for a **``STEREO``** section before replacing the final calibration file, preventing an incomplete download from being accepted as the cached file.
+
+The calibration loader reads:
+* Left and right camera intrinsic matrices.
+* Lens-distortion coefficients.
+* Stereo rotation.
+* Stereo translation, converted from millimetres to metres.
+
+It supports separate eight-coefficient distortion sections when available, or the five-coefficient values stored in the resolution-specific camera sections.
+
+If calibration cannot be loaded, the node logs the error and retries. For the handled non-I/O calibration errors, an existing unusable file is renamed with a **``.bad``** suffix so that a replacement can be downloaded on the next attempt.
+
+
+### Rectification and upside-down mounting
+The node uses **``cv2.stereoRectify()``** and **``cv2.initUndistortRectifyMap()``** to build rectification maps once during initialization. Each frame is then rectified with **``cv2.remap()``** .
+
+When **``flip:=true``** , the implementation:
+1. Rotates both images by 180°.
+2. Swaps the left and right images.
+3. Adjusts the calibration to match the changed image orientation and stereo ordering.
+
+This option changes both image handling and calibration; it is not simply a display rotation.
+
+### CPU stereo matching
+Depth is computed from the rectified stereo pair using OpenCV StereoSGBM. The matcher receives grayscale versions of both images, while the rectified left color image is retained for publication.
+
+The configured matcher settings are:
+| **Setting** | **Value** | 
+| --- | --- | 
+| **``mindisparity``** | **``0``**  |
+| **``numDisparities``** |Calculated from focal length, baseline, and  **``min_depth``** ; rounded up to a multiple of 16  |
+| **``blockSize``** | **``5``**  | 
+| **``P1``** | **``200``**  |
+| **``P2``** | **``800``**  |
+| **``disp12MaxDiff``** | **``1``**  |
+| **``uniquenessRatio``** | **``10``**  |
+| **``speckleWindowSize``** | **``100``**  |
+| **``speckleRange``** | **``2``**  |
+| Mode | **`STEREO_SGBM_MODE_SGBM_3WAY``**  |
+
+The matcher output is converted to floating-point disparity in pixels by dividing by **``16.0``** .
+
+### Depth conversion and range filtering
+
+The helper **``disparity_to_depth()``** computes depth using:
+
+<img width="122" height="63" alt="image" src="https://github.com/user-attachments/assets/513f5536-724d-4b03-a527-211889ba4d82" />
+
+where 𝑓<sub>𝑥</sub> is the rectified horizontal focal length, 
+𝐵  is the baseline derived from the rectified projection matrices, and 𝑑 is disparity.
+
+Depth is published in metres as a floating-point image. A pixel is marked NaN when:
+* Its disparity is not positive.
+* Its computed depth is below **``min_depth``** .
+* Its computed depth is above **``max_depth``** .
+
+The default accepted range is **0.3–10.0 m** , including both endpoints. Out of range depths are invalidated rather than clamped to the nearest limit.
+
+The lower bound is also used to calculate the disparity search range. Changing **``min_depth``**  affects both depth filtering and matcher configuration at startup.
