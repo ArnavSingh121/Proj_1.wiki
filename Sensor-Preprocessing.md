@@ -547,12 +547,12 @@ The lidar transform is published only when lidar is enabled. Its translation inc
 | --- | --- | --- |
 | **``odometry``** |**``visual``**  | Selects visual or checked simulated odometry |
 | **``lidar``** | **``false``**  | Enables the lidar point-cloud input |
-| **``lidar``** | **``false``**  | Enables the lidar point-cloud input |
-| **``lidar``** | **``false``**  | Enables the lidar point-cloud input |
-| **``lidar``** | **``false``**  | Enables the lidar point-cloud input |
-| **``lidar``** | **``false``**  | Enables the lidar point-cloud input |
-| **``lidar``** | **``false``**  | Enables the lidar point-cloud input |
-
+| **``detection_rate``** | **``2``**  | Sets **``Rtabmap/DetectionRate``** |
+| **``ray_tracing``** | **``false``**  | Enables occupancy-grid ray tracing |
+| **``new_map``** | **``true``**  | Adds **``--delete_db_on_start``** to start a fresh database |
+| **``database_path``** | **``~/.ros/rtabmap.db``**  | Selects the map database |
+| **``rtabmap_viz``** | **``true``**  | Enables the RTAB-Map viewer |
+| **``flight_recorder``** | **``true``**  | Starts automatic flight recording |
 
 
 With the default **``new_map:=true``** , the launch arguments request deletion of the existing database at the configured path on startup. Use **``new_map:=false``**  when intending to continue an existing map.
