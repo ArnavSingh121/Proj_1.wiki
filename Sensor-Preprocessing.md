@@ -667,3 +667,102 @@ Depth is published in metres as a floating-point image. A pixel is marked NaN wh
 The default accepted range is **0.3–10.0 m** , including both endpoints. Out of range depths are invalidated rather than clamped to the nearest limit.
 
 The lower bound is also used to calculate the disparity search range. Changing **``min_depth``**  affects both depth filtering and matcher configuration at startup.
+
+### Published topics and metadata
+The node is named **``zed_usb``** , but its output topics use the **``/zed/zed_node/``** prefix:
+
+| **Output** | **Topic** | **Encoding or message type** |
+| --- | --- | --- |
+| Rectified left color image | **``/zed/zed_node/rgb/color/rect/image``**  | **``bgr8``** |
+| Color camera information | **``/zed/zed_node/rgb/color/rect/camera_info``** | **``sensor_msgs/msg/CameraInfo``** |
+| Registered depth | **``/zed/zed_node/depth/depth_registered``**  | **``32FC1``** , metres |
+| Depth camera information | **``/zed/zed_node/depth/camera_info``**  |  **``sensor_msgs/msg/CameraInfo``** |
+
+All four messages produced from a frame share:
+* A timestamp obtained from the node clock after capture and before processing.
+* The frame identifier **``zed_left_camera_frame_optical``** .
+
+This is a host-side timestamp, not a camera-provided hardware capture timestamp.
+
+Both camera-information topics describe the rectified left-camera geometry. The messages contain zero distortion coefficients, an identity rectification matrix, and intrinsic and projection values derived from the rectified left projection matrix.
+
+### Startup Alignment Check
+After initialization, the node performs a feature-based check on the first stereo frame:
+1. Detects ORB features in both rectified images.
+2. Matches descriptors and applies a ratio test.
+3. Checks vertical alignment and disparity direction.
+
+When **at least 20 matches** remain, it warns if:
+* Median absolute vertical displacement exceeds 1.5 pixels; or
+* **Fewer than 80%** of matches with vertical displacement below 3 pixels have positive left-minus-right horizontal displacement.
+
+This check reports possible calibration or mounting problems. It does not correct them or prevent publication. If there are too few features or matches, it returns without an alignment assessment.
+
+### Failure handling and monitoring
+Our implementation includes the following recovery and diagnostic behavior:
+
+| **Condition** | **Response** | 
+| --- | --- |
+| Camera unavailable at startup | Waits and retries  | 
+| Camera does not deliver a usable startup frame | Releases the capture and retries | 
+| Calibration missing or unusable | Logs the problem and retries  |
+| Failed camera read during operation | Attempts to rediscover and reopen the camera | 
+| Unexpected frame dimensions | Skips the frame and logs a throttled warning | 
+| OpenCV error during rectification or depth computation | Attempts to rediscover and reopen the camera | 
+
+
+Reconnection requires frames with the same dimensions used at initialization. The node does not rebuild calibration and rectification maps for a different camera resolution during reconnection.
+
+Approximately every 10 seconds, it reports:
+* The successful frame-publication rate over the reporting interval.
+* The fraction of finite pixels in the latest computed depth image.
+
+The depth-filled percentage measures valid-pixel coverage, not depth accuracy.
+
+### Preventing competing depth publishers
+Before entering its processing loop, the node waits two seconds for discovery and checks for other publishers on:
+```
+/zed/zed_node/depth/depth_registered
+```
+
+If another node is already publishing that topic, it logs an error and exits rather than publishing a second depth stream.
+
+This is a one-time startup check. It does not continuously monitor for publishers that appear later.
+
+### Parameters
+| **Parameter** | **Default** | **Purpose** |
+| --- | --- | --- |
+| **``device``** | Empty string  | Automatically discovers a ZED video device unless explicitly set |
+| **``resolution``** | **``VGA``** | Requested capture resolution |
+| **``fps``** | **``30``**  | Requested camera capture rate |
+| **``flip``** | **``false``**  |  Enables upside-down image and calibration correction |
+| **``min_depth``** | **``0.3``**  |  Minimum accepted depth in metres; also affects disparity search range |
+| **``max_depth``** | **``10.0``**  |  Maximum accepted depth in metres |
+| **``calib_dir``** | **``~/.local/share/zed/settings``**  |  Calibration cache directory |
+
+These parameters are read during initialization. The script does not implement callbacks to reconfigure processing when parameter values change at runtime.
+
+### Integration Boundaries
+This publisher provides compatible RGB-D topic names, but it is not a complete replacement for the ZED ROS 2 wrapper.
+
+It does not publish:
+
+* IMU measurements.
+* Camera odometry.
+* Frame transforms.
+* A point cloud.
+
+A laptop launch configuration must therefore provide suitable frame transforms and select an odometry and initialization configuration that does not assume this node supplies IMU or ZED odometry.
+
+In particular, the supplied Jetson launch configuration **cannot** be treated as a drop in laptop configuration: it starts the ZED wrapper, defaults to ZED odometry, and configures IMU based initialization.
+
+### Keeping minimum-depth settings consistent
+The shared 0.3 m near-field threshold appears in several parts of our project:
+| **Location** | **Setting** | 
+| --- | --- | 
+| **``jetson/zed_params.yaml``** | **``depth.min_depth``**  |
+| **``jetson/zed_rtabmap.launch.py``** | **``Grid/RangeMin``** and **``Vis/MinDepth``**  |
+| **``sim/rtabmap.launch.py``** | **``Grid/RangeMin``** and **``Vis/MinDepth``**  |  
+| **``zed_usb/zed_usb_publisher.py``** | Default **``min_depth parameter``**  |  
+
+
