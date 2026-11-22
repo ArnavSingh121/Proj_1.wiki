@@ -400,3 +400,40 @@ The current implementation has several boundaries:
 * Covariance repair does not sanitize off-diagonal entries.
 * Frame identifiers are replaced without applying a coordinate transformation.
 * The accepted-sample history is not automatically reset after a backward simulation-time jump or a large position reset. Subsequent messages continue to be compared against the last accepted sample.
+
+
+# Simulation: RTAB-Map Input Configuration
+
+The file [sim/rtabmap.launch.py](https://github.com/ArnavSingh121/Proj_1/blob/main/sim/rtabmap.launch.py) connects the bridged simulation sensors to RTAB-Map. It configures sensor inputs, odometry selection, minimum-depth filtering, synchronization, and sensor-frame transforms.
+
+The simulator and [sim/bridge.sh](https://github.com/ArnavSingh121/Proj_1/blob/main/sim/bridge.sh) must be started separately before this launch file.
+
+### Sensor inputs
+RGB and depth are always configured as RTAB-Map inputs. The simulated 3D lidar is optional.
+
+| **Input* | **ROS 2 Topic** | **Usage** | 
+| --- | --- | --- | 
+|  RGB image | **``/uav/rgb/image``**| Always configured. |
+| Depth image  | **``/uav/depth/image``** |Always configured | 
+| RGB camera calibration |**``/uav/rgb/camera_info`** |Always configured|
+| Checked simulated odometry | **``/uav/odom_checked``** | Used with **``odometry:=sim``** |
+| Lidar point cloud | **``/uav/lidar/points``** | Used wtih **``lidar:=true``** |  
+
+The launch file assumes that simulated RGB and depth are already registered. Its comments identify matching camera pose, resolution, and field of view in **``sim/models/OakD-Lite``** as the basis for this assumption. No additional depth-registration step is launched here.
+
+Although the bridge exposes **``/uav/imu``** and **``/uav/depth/camera_info``** , this file does not explicitly pass either topic to RTAB-Map. The IMU topic is included in the flight-recording topic list.
+
+### Odometry modes
+The **``odometry``** argument accepts **``visual``** or **``sim``**. Other values cause the launch setup to raise an error.
+
+| *Setting* | **``odometry:=visual``** | **``odometry:=sim``** | 
+| --- | --- | --- | 
+|  Default mode | yes | No |
+| Odometry source used by RTAB-Map  | RTAB-Map visual odometry | Validated Gazebo ground-truth odometry | 
+| **``visual_odometry``** argument |**``true``** | **``false``** |
+| Checked simulated odometry | **``odom``**| **``/uav/odom_checked``** |
+| Relay broadcasts **``odom → base_link``** | No | Yes |  
+
+The odometry relay runs in both modes and continues checking **``/uav/odom``** . In visual mode, however, its checked output is not selected as RTAB-Map’s odometry input.
+
+This distinction separates evaluation of the visual estimate from mapping with simulated ground-truth odometry.
