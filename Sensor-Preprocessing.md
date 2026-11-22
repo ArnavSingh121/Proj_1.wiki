@@ -345,8 +345,8 @@ Each diagonal entry is retained only if it is finite and strictly positive. Othe
 
 | **Diagonal entries** | **Default replacement** | 
 | --- | --- | 
-| First three, representing linear components | **''1e-4''** |
-| Last three, representing angular components | **''1e-4''**  | 
+| First three, representing linear components | **``1e-4``** |
+| Last three, representing angular components | **``1e-4``**  | 
 
 For pose covariance, these defaults correspond to standard deviations of **0.01 m** for position and **0.01 rad**, approximately **0.57°**, for orientation. The same numerical defaults are also applied to twist covariance.
 
@@ -546,6 +546,11 @@ The lidar transform is published only when lidar is enabled. Its translation inc
 | **Argument** | **Default** | **Purpose** | 
 | --- | --- | --- |
 | **``odometry``** |**``visual``**  | Selects visual or checked simulated odometry |
+| **``lidar``** | **``false``**  | Enables the lidar point-cloud input |
+| **``lidar``** | **``false``**  | Enables the lidar point-cloud input |
+| **``lidar``** | **``false``**  | Enables the lidar point-cloud input |
+| **``lidar``** | **``false``**  | Enables the lidar point-cloud input |
+| **``lidar``** | **``false``**  | Enables the lidar point-cloud input |
 | **``lidar``** | **``false``**  | Enables the lidar point-cloud input |
 
 
