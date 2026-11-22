@@ -757,7 +757,7 @@ A laptop launch configuration must therefore provide suitable frame transforms a
 In particular, the supplied Jetson launch configuration **cannot** be treated as a drop in laptop configuration: it starts the ZED wrapper, defaults to ZED odometry, and configures IMU based initialization.
 
 ### Keeping minimum-depth settings consistent
-The shared 0.3 m near-field threshold appears in several parts of our project:
+The shared **0.3 m** near-field threshold appears in several parts of our project:
 | **Location** | **Setting** | 
 | --- | --- | 
 | **``jetson/zed_params.yaml``** | **``depth.min_depth``**  |
