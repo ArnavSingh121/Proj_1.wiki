@@ -1,4 +1,15 @@
 # OUTPUT
+
+## .BT MAP FILES
+### To look at a .bt:
+1. make view-octomap OUT=~/maps/warehouse (or OUT= the .bt file itself) ([tools/view_octomap.sh](https://github.com/ArnavSingh121/Proj_1/blob/main/tools/view_octomap.sh) or ./tools/view_octomap.sh file.bt) 
+2. opens it in RViz: the occupied cells colored by height (purple at the floor to red at the top), a 1 m grid and the start pose. Tick Free cells to see the free space too. Closing RViz stops it. 
+For the full map in color, with the camera images and the drone's path, open the database instead: rtabmap-databaseViewer ~/.ros/rtabmap.db, then Edit → View 3D map. The export ray-traces free space (Grid/RayTracing): without it, only the floor would be free and everything else unknown.
+
+When visual odometry loses track, RTAB-Map starts a new map in the same database; the export covers only the last one. For a complete map, fly slowly and turn gently, or map with ODOMETRY=sim.
+
+The .pgm + .yaml pair is the standard ROS map_server format, so nav2's map server can load it too. coverage ([tools/coverage_monitor.py](https://github.com/ArnavSingh121/Proj_1/blob/main/tools/coverage_monitor.py)) is for flying a complete map: on each map update it redraws a top-down picture of the warehouse in 1 m blocks, shaded by how much of each block's floor RTAB-Map's 2D map has seen (blank: not yet), with the drone as @@ and the share of the floor seen. Fly to the blank blocks. Inside crates and shelves stays unknown, so it never reaches 100%. It turns red if RTAB-Map starts a new map (odometry lost track): fly over mapped ground so RTAB-Map recognizes it and links the maps back up, as make save-octomap exports only what is linked to the newest map. On a long flight, run make rtabmap VIZ=false: the viewer alone can fill 16 GB of memory. It knows the warehouse's walls, so it fits the sim's default_warehouse only. map-monitor adds a row per map update, which shows the map growing during a flight and lets runs be compared. On the Jetson or with zed-usb, run the same scripts with python3 tools/<script>.py (drop use_sim_time).
+
 ## 1. Live over ROS 2, while the drone is flying
 
 RTAB-Map publishes these topics:
