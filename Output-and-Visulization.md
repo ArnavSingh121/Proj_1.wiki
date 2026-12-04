@@ -1,9 +1,11 @@
 # OUTPUT
 
 ## .BT MAP FILES
+### Make a .bt:
+1. make save-octomap OUT=~/maps/warehouse
 ### To look at a .bt:
 1. make view-octomap OUT=~/maps/warehouse (or OUT= the .bt file itself) ([tools/view_octomap.sh](https://github.com/ArnavSingh121/Proj_1/blob/main/tools/view_octomap.sh) or ./tools/view_octomap.sh file.bt) 
-2. opens it in RViz: the occupied cells colored by height (purple at the floor to red at the top), a 1 m grid and the start pose. Tick Free cells to see the free space too. Closing RViz stops it. 
+- opens in RViz: the occupied cells colored by height (purple at the floor to red at the top), a 1 m grid and the start pose. Tick Free cells to see the free space too. Closing RViz stops it. 
 For the full map in color, with the camera images and the drone's path, open the database instead: rtabmap-databaseViewer ~/.ros/rtabmap.db, then Edit → View 3D map. The export ray-traces free space (Grid/RayTracing): without it, only the floor would be free and everything else unknown.
 
 When visual odometry loses track, RTAB-Map starts a new map in the same database; the export covers only the last one. For a complete map, fly slowly and turn gently, or map with ODOMETRY=sim.
