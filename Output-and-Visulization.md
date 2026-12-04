@@ -10,8 +10,6 @@ For the full map in color, with the camera images and the drone's path, open the
 
 When visual odometry loses track, RTAB-Map starts a new map in the same database; the export covers only the last one. For a complete map, fly slowly and turn gently, or map with ODOMETRY=sim.
 
-The .pgm + .yaml pair is the standard ROS map_server format, so nav2's map server can load it too. coverage ([tools/coverage_monitor.py](https://github.com/ArnavSingh121/Proj_1/blob/main/tools/coverage_monitor.py)) is for flying a complete map: on each map update it redraws a top-down picture of the warehouse in 1 m blocks, shaded by how much of each block's floor RTAB-Map's 2D map has seen (blank: not yet), with the drone as @@ and the share of the floor seen. Fly to the blank blocks. Inside crates and shelves stays unknown, so it never reaches 100%. It turns red if RTAB-Map starts a new map (odometry lost track): fly over mapped ground so RTAB-Map recognizes it and links the maps back up, as make save-octomap exports only what is linked to the newest map. On a long flight, run make rtabmap VIZ=false: the viewer alone can fill 16 GB of memory. It knows the warehouse's walls, so it fits the sim's default_warehouse only. map-monitor adds a row per map update, which shows the map growing during a flight and lets runs be compared. On the Jetson or with zed-usb, run the same scripts with python3 tools/<script>.py (drop use_sim_time).
-
 ## 1. Live over ROS 2, while the drone is flying
 
 RTAB-Map publishes these topics:
