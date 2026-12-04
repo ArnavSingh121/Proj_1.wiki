@@ -1,6 +1,8 @@
 ## Diagram of Current Schema for Project:  
 <img width="1017" height="341" alt="image" src="https://github.com/user-attachments/assets/cd645d41-8dbe-4fb6-a134-788618955803" />
 
+Detailed UML diagrams (use cases, components, deployment, classes, sequences, states): [UML Diagrams](https://github.com/ArnavSingh121/Proj_1/wiki/UML-Diagrams)
+
 
 ## Correlation between Agile Overview and Components:
 |Topic | Components / Purpose |

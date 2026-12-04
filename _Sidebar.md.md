@@ -9,5 +9,6 @@
 - [[Sensor Preprocessing]](https://github.com/ArnavSingh121/Proj_1/wiki/Sensor-Preprocessing)
 - [[SLAM Backend]](https://github.com/ArnavSingh121/Proj_1/wiki/SLAM-Backend)
 - [[System Architecture]](https://github.com/ArnavSingh121/Proj_1/wiki/System-Architecture)
+- [[UML Diagrams]](https://github.com/ArnavSingh121/Proj_1/wiki/UML-Diagrams)
 - [[Map Management]](https://github.com/ArnavSingh121/Proj_1/wiki/Map-Management)
 - [[Output and Visualization]](https://github.com/ArnavSingh121/Proj_1/wiki/Output-and-Visulization)
