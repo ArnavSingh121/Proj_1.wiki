@@ -1,4 +1,4 @@
-Welcome to the Proj_1  wiki!
+Welcome to the UAV Mapping and Localization System wiki!
 
 
 Below you will find table of contents for our wiki, we hope our project will be of use to you.
